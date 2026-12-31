@@ -27,7 +27,7 @@ export function GameIntro() {
     const timer = window.setTimeout(() => {
       markSeen();
       setVisible(false);
-    }, 1840);
+    }, 2700);
     return () => window.clearTimeout(timer);
   }, [visible]);
 
@@ -45,7 +45,7 @@ export function GameIntro() {
     const origin = performance.now();
     let frame = 0;
     const draw = (now: number) => {
-      const progress = Math.min(1, Math.max(0, (now - origin - 180) / 520));
+      const progress = Math.min(1, Math.max(0, (now - origin - 260) / 760));
       const ease = 1 - Math.pow(1 - progress, 4);
       ctx.clearRect(0, 0, 240, 116);
       targets.forEach((target, index) => {
@@ -79,10 +79,10 @@ export function GameIntro() {
       <canvas ref={canvas} className="intro-monogram" aria-hidden="true" />
       <h2>Starlight <em>Workshop</em></h2>
       <p>URVI VASISHTHA · DATA SCIENCE @ UC SAN DIEGO</p>
-    <div className="intro-progress" aria-hidden="true">{Array.from({ length: 18 }, (_, index) => <i key={index} style={{ animationDelay: `${700 + index * 27}ms` }} />)}</div>
+    <div className="intro-progress" aria-hidden="true">{Array.from({ length: 18 }, (_, index) => <i key={index} style={{ animationDelay: `${1420 + index * 29}ms` }} />)}</div>
       <span className="intro-loading">WAKING UP THE WORKSHOP</span>
     </div>
-    <div className="intro-dissolve" aria-hidden="true">{Array.from({ length: 108 }, (_, index) => <i key={index} style={{ animationDelay: `${1340 + (index % 18) * 9 + Math.floor(index / 18) * 15}ms` }} />)}</div>
+    <div className="intro-dissolve" aria-hidden="true">{Array.from({ length: 108 }, (_, index) => <i key={index} style={{ animationDelay: `${2100 + (index % 18) * 14 + Math.floor(index / 18) * 18}ms` }} />)}</div>
     <span className="intro-lamp intro-lamp--one" aria-hidden="true" /><span className="intro-lamp intro-lamp--two" aria-hidden="true" />
     <button className="skip-intro" type="button" onClick={skip}>Skip intro <kbd>↵</kbd></button>
   </div>;

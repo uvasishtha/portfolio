@@ -14,10 +14,11 @@ export function WorkshopWorld({ night }: { night: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<WorkshopRenderer | null>(null);
   const [message, setMessage] = useState('A little room to think, tinker, and make things.');
+  const [shardsFound, setShardsFound] = useState(0);
 
   useEffect(() => {
     if (!canvas.current) return;
-    const instance = new WorkshopRenderer(canvas.current, setMessage, matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const instance = new WorkshopRenderer(canvas.current, setMessage, setShardsFound, matchMedia('(prefers-reduced-motion: reduce)').matches);
     renderer.current = instance;
     return () => { instance.destroy(); renderer.current = null; };
   }, []);
@@ -35,12 +36,14 @@ export function WorkshopWorld({ night }: { night: boolean }) {
       <canvas ref={canvas} className="workshop-canvas" tabIndex={0} role="application" aria-label="Playable top-down pixel workshop. Focus this room and use WASD or the arrow keys to move. Press E near a workshop object to interact. Click a spot or object to walk there." />
       <span className="world-coordinate" aria-hidden="true"><i>ROOM 01</i> · STARLIGHT WORKSHOP</span>
       <span className="world-lamp" aria-hidden="true" />
+      <div className="world-quest" role="status" aria-live="polite" aria-label={`${shardsFound} of 5 star shards found`}><i aria-hidden="true">✦</i><span>STAR SHARDS</span><b>{String(shardsFound).padStart(2, '0')} / 05</b><span className="world-quest__track" aria-hidden="true"><i style={{ width: `${shardsFound * 20}%` }} /></span></div>
     </div>
     <div className="world-toolbar">
       <p className="world-message" aria-live="polite">{message}</p>
       <span className="world-keyhelp"><kbd>WASD</kbd> move <b>·</b> <kbd>E</kbd> interact <b>·</b> click to walk</span>
       <div className="touch-pad" role="group" aria-label="Touch movement controls">
         {directions.map(({ direction, label, glyph }) => <button key={direction} type="button" aria-label={label} onPointerDown={hold(direction, true)} onPointerUp={hold(direction, false)} onPointerCancel={hold(direction, false)} onLostPointerCapture={hold(direction, false)}>{glyph}</button>)}
+        <button className="touch-pad__interact" type="button" aria-label="Interact with nearby object or collect nearby star shard" onPointerDown={event => { event.preventDefault(); renderer.current?.interactNow(); }}>E</button>
       </div>
     </div>
   </section>;

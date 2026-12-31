@@ -3,6 +3,7 @@ export type MoveDirection = 'up' | 'down' | 'left' | 'right';
 type Box = { x: number; y: number; w: number; h: number };
 type Particle = { x: number; y: number; vx: number; vy: number; life: number; tint: string };
 type Prop = { id: string; name: string; x: number; y: number; approach: { x: number; y: number }; bounds: Box; hint: string };
+type StarShard = { x: number; y: number; color: string };
 
 const WIDTH = 768;
 const HEIGHT = 448;
@@ -20,6 +21,14 @@ const props: Prop[] = [
   { id: 'plant', name: 'Window sprout', x: 706, y: 281, approach: { x: 650, y: 284 }, bounds: { x: 682, y: 252, w: 42, h: 50 }, hint: 'Growing patiently in the window light.' }
 ];
 
+const shards: StarShard[] = [
+  { x: 190, y: 335, color: colors.pink },
+  { x: 365, y: 229, color: colors.blue },
+  { x: 410, y: 328, color: colors.yellow },
+  { x: 635, y: 339, color: colors.lavender },
+  { x: 318, y: 412, color: colors.green }
+];
+
 const spriteFrames: Record<MoveDirection, string[]> = {
   down: ['...BBBB...', '..BPPPPB..', '.BPPPPPPB.', '.BPFFFFPB.', '.BPFKFKPB.', '.BPFFFFPB.', '..BPPPPB..', '..BGGGGB..', '.BGGYGGGB.', '.BGGGGGGB.', '..BGGGGB..', '..BD..DB..', '.BDD..DDB.'],
   up: ['...BBBB...', '..BPPPPB..', '.BPPPPPPB.', '.BPPPPPPB.', '.BPPPPPPB.', '.BPPPPPPB.', '..BPPPPB..', '..BGGGGB..', '.BGGYGGGB.', '.BGGGGGGB.', '..BGGGGB..', '..BD..DB..', '.BDD..DDB.'],
@@ -31,6 +40,7 @@ export class WorkshopRenderer {
   private readonly ctx: CanvasRenderingContext2D;
   private readonly keys = new Set<MoveDirection>();
   private readonly particles: Particle[] = [];
+  private readonly foundShards = new Set<number>();
   private frame = 0;
   private previous = 0;
   private time = 0;
@@ -42,6 +52,7 @@ export class WorkshopRenderer {
   private pointer: { x: number; y: number } | null = null;
   private destination: { x: number; y: number } | null = null;
   private destinationProp: Prop | null = null;
+  private destinationShard: number | null = null;
   private currentProp: string | null = null;
   private night = false;
   private move: MoveDirection = 'down';
@@ -77,6 +88,7 @@ export class WorkshopRenderer {
     this.keys.add(direction);
     this.destination = null;
     this.destinationProp = null;
+    this.destinationShard = null;
   };
   private readonly onKeyUp = (event: KeyboardEvent) => {
     const map: Record<string, MoveDirection> = { w: 'up', arrowup: 'up', s: 'down', arrowdown: 'down', a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right' };
@@ -86,7 +98,7 @@ export class WorkshopRenderer {
   private readonly onBlur = () => { this.keys.clear(); };
   private readonly onReset = () => this.reset();
 
-  constructor(private readonly canvas: HTMLCanvasElement, private readonly announce: (message: string) => void, reduceMotion: boolean) {
+  constructor(private readonly canvas: HTMLCanvasElement, private readonly announce: (message: string) => void, private readonly onShardCount: (count: number) => void, reduceMotion: boolean) {
     const context = canvas.getContext('2d', { alpha: false });
     if (!context) throw new Error('Canvas 2D is unavailable');
     this.ctx = context;
@@ -127,13 +139,15 @@ export class WorkshopRenderer {
 
   setNight(night: boolean) { this.night = night; this.draw(); }
   setMovement(direction: MoveDirection, pressed: boolean) {
-    if (pressed) { this.keys.add(direction); this.destination = null; }
+    if (pressed) { this.keys.add(direction); this.destination = null; this.destinationShard = null; this.destinationProp = null; }
     else this.keys.delete(direction);
   }
   reset() {
     this.x = 390; this.y = 354; this.vx = 0; this.vy = 0; this.keys.clear(); this.destination = null; this.destinationProp = null;
     this.cameraX = this.clampCamera(this.x - this.width / this.scale / 2);
     this.cameraY = 0;
+    this.destinationShard = null;
+    this.currentProp = null;
     this.announce('Back at the center of the workshop.');
     this.draw();
   }
@@ -160,19 +174,36 @@ export class WorkshopRenderer {
   private onPointerDown = (event: PointerEvent) => {
     this.canvas.focus();
     const point = this.localPoint(event);
+    const shard = shards.findIndex((item, index) => !this.foundShards.has(index) && Math.hypot(item.x - point.x, item.y - point.y) < 20);
+    if (shard >= 0) {
+      this.destination = { x: shards[shard].x, y: shards[shard].y };
+      this.destinationProp = null;
+      this.destinationShard = shard;
+      this.announce('Walking over to a star shard.');
+      this.spawn(point.x, point.y, 5);
+      return;
+    }
     const prop = props.find(item => point.x >= item.bounds.x && point.x <= item.bounds.x + item.bounds.w && point.y >= item.bounds.y && point.y <= item.bounds.y + item.bounds.h);
     if (prop) {
       this.destination = { ...prop.approach };
       this.destinationProp = prop;
+      this.destinationShard = null;
       this.announce(`Walking over to ${prop.name}.`);
     } else {
       this.destination = { x: Math.max(24, Math.min(WIDTH - 24, point.x)), y: Math.max(108, Math.min(HEIGHT - 18, point.y)) };
       this.destinationProp = null;
+      this.destinationShard = null;
     }
     this.spawn(point.x, point.y, 7);
   };
 
   private interact() {
+    const nearbyShard = shards.map((shard, index) => ({ shard, index, distance: Math.hypot(shard.x - this.x, shard.y - this.y) }))
+      .filter(item => !this.foundShards.has(item.index)).sort((a, b) => a.distance - b.distance)[0];
+    if (nearbyShard && nearbyShard.distance < 34) {
+      this.collectShard(nearbyShard.index);
+      return;
+    }
     const nearest = props.map(prop => ({ prop, distance: Math.hypot(prop.approach.x - this.x, prop.approach.y - this.y) })).sort((a, b) => a.distance - b.distance)[0];
     if (!nearest || nearest.distance > 68) {
       this.announce('Move closer to a workshop object, then press E.');
@@ -184,6 +215,19 @@ export class WorkshopRenderer {
     this.destinationProp = null;
     this.announce(`${nearest.prop.name}: ${nearest.prop.hint}`);
     this.spawn(nearest.prop.x, nearest.prop.y - 16, 12);
+  }
+
+  interactNow() { this.interact(); }
+
+  private collectShard(index: number) {
+    if (this.foundShards.has(index)) return;
+    this.foundShards.add(index);
+    this.destination = null;
+    this.destinationProp = null;
+    this.destinationShard = null;
+    this.onShardCount(this.foundShards.size);
+    this.announce(this.foundShards.size === shards.length ? 'All five star shards found! The workshop is glowing.' : `Star shard found · ${this.foundShards.size} of ${shards.length}.`);
+    this.spawn(shards[index].x, shards[index].y, 14);
   }
 
   private spawn(x: number, y: number, count: number) {
@@ -209,6 +253,7 @@ export class WorkshopRenderer {
       if (distance < 8) {
         this.destination = null;
         if (this.destinationProp) { this.currentProp = this.destinationProp.id; this.announce(`${this.destinationProp.name}: ${this.destinationProp.hint}`); this.spawn(this.destinationProp.x, this.destinationProp.y - 18, 9); this.destinationProp = null; }
+        if (this.destinationShard !== null) this.collectShard(this.destinationShard);
       } else { dx = vx / distance; dy = vy / distance; }
     }
     const active = Math.hypot(dx, dy) > .01;
@@ -233,6 +278,7 @@ export class WorkshopRenderer {
       this.announce(`${prop.name}: ${prop.hint}`);
       this.spawn(prop.x, prop.y - 18, 9);
     }
+    if (this.destinationShard !== null && Math.hypot(shards[this.destinationShard].x - this.x, shards[this.destinationShard].y - this.y) < 17) this.collectShard(this.destinationShard);
     this.cameraX += (this.clampCamera(this.x - this.width / this.scale / 2) - this.cameraX) * Math.min(1, dt * 4);
     const visibleHeight = this.height / this.scale;
     let cameraTargetY = this.cameraY;
@@ -384,6 +430,21 @@ export class WorkshopRenderer {
     for (const item of items) item.draw();
   }
 
+  private drawShards(ctx: CanvasRenderingContext2D) {
+    shards.forEach((shard, index) => {
+      if (this.foundShards.has(index)) return;
+      const bob = this.reduce ? 0 : Math.sin(this.time * 2.2 + index * 1.4) * 3;
+      const x = Math.round(shard.x), y = Math.round(shard.y + bob);
+      ctx.fillStyle = 'rgba(56,42,46,.16)'; ctx.fillRect(x - 7, y + 11, 14, 3);
+      ctx.globalAlpha = .3 + (Math.sin(this.time * 2.6 + index) + 1) * .14;
+      ctx.fillStyle = shard.color; ctx.fillRect(x - 9, y - 1, 18, 2); ctx.fillRect(x - 1, y - 9, 2, 18);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = colors.cream; ctx.fillRect(x - 4, y - 5, 8, 10);
+      ctx.fillStyle = shard.color; ctx.fillRect(x - 3, y - 4, 6, 8); ctx.fillRect(x - 5, y - 2, 10, 4);
+      ctx.fillStyle = colors.cream; ctx.fillRect(x - 1, y - 3, 2, 2);
+    });
+  }
+
   private drawPlayer(ctx: CanvasRenderingContext2D) {
     const walking = Math.hypot(this.vx, this.vy) > 8;
     const bounce = walking && !this.reduce ? Math.round(Math.sin(this.walk) * 2) : this.reduce ? 0 : Math.round(Math.sin(this.time * 2.5) * 1);
@@ -430,6 +491,7 @@ export class WorkshopRenderer {
     }
     ctx.globalAlpha = 1;
     this.drawFurniture(ctx);
+    this.drawShards(ctx);
     // Local cursor lantern; it softly pools light over the room and fades into night.
     const lightPoint = this.pointer ?? { x: this.x - 15, y: this.y - 28 };
     const light = ctx.createRadialGradient(lightPoint.x, lightPoint.y, 2, lightPoint.x, lightPoint.y, 170);
