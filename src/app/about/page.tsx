@@ -1,5 +1,5 @@
 import { PageFrame } from '@/components/PageFrame';
-import { PixelSprite } from '@/components/PixelSprite';
+import { PixelGolfer } from '@/components/PixelGolfer';
 import { siteLinks } from '@/content/site';
 
 const strengths = [
@@ -14,7 +14,7 @@ export default function AboutPage() {
     <div className="profile-workbench">
       <aside className="profile-card" aria-label="Urvi Vasishtha profile card">
         <div className="profile-card__top"><span>PLAYER PROFILE</span><b>UCSD · 2026</b></div>
-        <div className="profile-portrait"><span className="portrait-sun" /><span className="portrait-shelf" /><span className="portrait-plant" /><span className="portrait-rug" /><span className="portrait-character"><PixelSprite name="profile" size={104} /></span><span className="portrait-badge">U</span></div>
+        <div className="profile-portrait" role="img" aria-label="A code-drawn pixel portrait of Urvi, an Indian girl in a pink shirt holding a golf club on a green."><span className="portrait-sun" /><span className="portrait-course" /><span className="portrait-hill" /><span className="portrait-flag"><i /></span><span className="portrait-ball" /><span className="portrait-character"><PixelGolfer /></span></div>
         <div className="profile-card__name"><span>PLAYER ONE</span><h2>Urvi Vasishtha</h2><p>She / Her · San Diego, CA</p></div>
         <div className="profile-card__school"><i aria-hidden="true" /> Halıcıoğlu Data Science Institute<br /><b>University of California, San Diego</b></div>
         <a className="profile-email" href={siteLinks.email}>uvasishtha@ucsd.edu <span aria-hidden="true">↗</span></a>
