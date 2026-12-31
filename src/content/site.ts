@@ -2,16 +2,16 @@ export const siteLinks = {
   github: 'https://github.com/uvasishtha',
   linkedIn: 'https://www.linkedin.com/in/urvi-vasishtha',
   email: 'mailto:uvasishtha@ucsd.edu',
-  resume: 'mailto:uvasishtha@ucsd.edu?subject=Urvi%20Vasishtha%20resume'
+  resume: '/resume.pdf'
 } as const;
 
 export const navigation = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about', color: 'pink' },
-  { label: 'Experience', href: '/experience', color: 'yellow' },
-  { label: 'Engineering', href: '/engineering', color: 'green' },
-  { label: 'Design', href: '/design', color: 'blue' },
-  { label: 'Contact', href: '/contact', color: 'lavender' }
+  { label: 'About', href: '/about', icon: 'profile', color: 'pink' },
+  { label: 'Experience', href: '/experience', icon: 'journal', color: 'yellow' },
+  { label: 'Engineering', href: '/engineering', icon: 'toolbox', color: 'green' },
+  { label: 'Design', href: '/design', icon: 'sketchbook', color: 'blue' },
+  { label: 'Contact', href: '/contact', icon: 'letter', color: 'lavender' },
+  { label: 'Résumé', href: '/resume.pdf', icon: 'document', color: 'cream' }
 ] as const;
 
 export const projects = [

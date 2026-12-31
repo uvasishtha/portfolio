@@ -1,13 +1,13 @@
 # Urvi's Workshop
 
 ## Creative direction
-Build a professional portfolio with the warmth of a handcrafted 16-bit game world. Keep it colorful, personal, and coherent without turning it into a game. The home page must expose navigation and portfolio links immediately.
+Build a professional portfolio inside a restrained, handcrafted 16-bit game frame. Keep it colorful, personal, and coherent while keeping navigation and portfolio links immediate. The homepage interaction is a small original pixel companion.
 
 ## Design tokens
 - Honey wood `#A66B42`; vanilla parchment `#FFF1D2`; strawberry `#F26D85`; sunshine `#F9D65C`; meadow `#79BA65`; sky `#79C9E8`; lavender `#B39AE6`; chocolate `#65432D`.
 - Headings/navigation: Pixelify Sans. Interface labels: VT323. Body: Nunito.
 - Use square stepped edges, restrained pixel borders, warm shadows, and parchment surfaces. Avoid glass effects, generic gradients, emoji art, and excessive rounded cards.
-- Author all visual artwork directly in code with Canvas, SVG, CSS, or pixel primitives. Do not use AI-generated artwork or image assets. Product screenshots may be used only as authentic source material for that product.
+- Author all decorative artwork directly in code with Canvas, SVG, CSS, or pixel primitives. Do not use AI-generated artwork or stock assets. Product screenshots may be used only as authentic source material for that product.
 
 ## Architecture
 - Next.js App Router + TypeScript + Tailwind.
@@ -19,7 +19,7 @@ Build a professional portfolio with the warmth of a handcrafted 16-bit game worl
 ## Quality requirements
 - Responsive layouts, keyboard navigation, visible focus, readable contrast, reduced motion, no autoplay audio, no forced loading screen, and no horizontal overflow.
 - Preserve a static scene when Canvas is unavailable. Verify desktop and mobile layout, typecheck, lint, and production build when asked.
-- Page accents: About strawberry, Experience sunshine, Engineering meadow, Design sky, Playground lavender, Contact peach. Small optional interactions should stay lightweight and keyboard accessible.
+- Page accents: About strawberry, Experience butter, Engineering apple, Design sky, Contact lavender. The companion interaction stays lightweight and respects reduced motion.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
