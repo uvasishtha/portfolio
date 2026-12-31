@@ -1,17 +1,5 @@
-import { PageFrame } from '@/components/PageFrame';
-import { PixelCompanion } from '@/components/companion/PixelCompanion';
+import { StarlightWorkshop } from '@/components/starlight/StarlightWorkshop';
 
 export default function HomePage() {
-  return <PageFrame accent="pink">
-    <main className="home-main">
-      <section className="home-intro" aria-labelledby="hero-title">
-        <span className="intro-overline">UX ROOTS · ENGINEERING CURIOSITY</span>
-        <h1 id="hero-title">hi, i&apos;m <span>urvi.</span></h1>
-        <p>I think about <b>how it feels, works, and scales.</b></p>
-        <span className="hero-school">Data Science @ HDSI, UC San Diego</span>
-      </section>
-      <PixelCompanion />
-      <p className="companion-note">Click or drag my little courier; hover the inventory to see their reactions.</p>
-    </main>
-  </PageFrame>;
+  return <StarlightWorkshop />;
 }
