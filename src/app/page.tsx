@@ -1,5 +1,5 @@
-import { StarlightWorkshop } from '@/components/starlight/StarlightWorkshop';
+import { HomePortfolio } from '@/components/HomePortfolio';
 
 export default function HomePage() {
-  return <StarlightWorkshop />;
+  return <HomePortfolio />;
 }
