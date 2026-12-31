@@ -6,6 +6,7 @@ import { useRef, useState, type PointerEvent, type KeyboardEvent } from 'react';
 import { CursorField } from '@/components/CursorField';
 import { FrameCourier } from '@/components/FrameCourier';
 import { PixelSprite } from '@/components/PixelSprite';
+import { BrandMark } from '@/components/BrandMark';
 import { navigation, projects, siteLinks } from '@/content/site';
 import { GameIntro } from './GameIntro';
 import { WorkshopWorld } from './WorkshopWorld';
@@ -53,7 +54,7 @@ export function StarlightWorkshop() {
       <div className="frame-bevel"><div className="frame-interior starlight-screen">
         <span className="frame-stud frame-stud--nw" aria-hidden="true" /><span className="frame-stud frame-stud--ne" aria-hidden="true" />
         <header className="starlight-topbar">
-          <Link className="starlight-brand-mark" href="/" aria-label="Urvi Vasishtha — home"><b>uv</b><i>.</i></Link>
+          <Link className="starlight-brand-mark" href="/" aria-label="Urvi Vasishtha — home"><BrandMark /></Link>
           <div className="starlight-brand-copy">
             <span>STARLIGHT WORKSHOP · PLAYER ONE</span>
             <h1>Hi, it&apos;s <em>Urvi.</em></h1>
