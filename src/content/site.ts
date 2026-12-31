@@ -6,12 +6,12 @@ export const siteLinks = {
 } as const;
 
 export const navigation = [
-  { label: 'About', href: '/about', icon: 'profile', color: 'pink' },
-  { label: 'Experience', href: '/experience', icon: 'journal', color: 'yellow' },
-  { label: 'Engineering', href: '/engineering', icon: 'toolbox', color: 'green' },
-  { label: 'Design', href: '/design', icon: 'sketchbook', color: 'blue' },
-  { label: 'Contact', href: '/contact', icon: 'letter', color: 'lavender' },
-  { label: 'Résumé', href: '/resume.pdf', icon: 'document', color: 'cream' }
+  { label: 'About', href: '/about', icon: 'profile', color: 'pink', detail: 'A UX-first path into technology.' },
+  { label: 'Experience', href: '/experience', icon: 'journal', color: 'yellow', detail: 'Work, people, and practice.' },
+  { label: 'Engineering', href: '/engineering', icon: 'toolbox', color: 'green', detail: 'Projects and systems I have built.' },
+  { label: 'Design', href: '/design', icon: 'sketchbook', color: 'blue', detail: 'Interfaces and product thinking.' },
+  { label: 'Contact', href: '/contact', icon: 'letter', color: 'lavender', detail: 'Say hello; I would love to hear from you.' },
+  { label: 'Résumé', href: '/resume.pdf', icon: 'document', color: 'cream', detail: 'Open my résumé as a PDF.' }
 ] as const;
 
 export const projects = [
@@ -77,15 +77,15 @@ export const experiences = [
   },
   {
     place: 'Grace Hopper Celebration', role: 'Scholar', timeframe: 'AUG 2026',
-    description: 'Attending Grace Hopper Celebration 2026, sponsored by Women in Computing at UC San Diego.'
+    description: 'Grace Hopper Celebration Scholar, sponsored by Women in Computing at UC San Diego.'
   }
 ] as const;
 
-export const recognitions = ['2× Hackathon Winner', 'AWS Cloud Practitioner · Nov 2026', 'Intuit Design for Delight'] as const;
+export const recognitions = ['2× Hackathon Winner', 'AWS Certified Cloud Practitioner · Nov 2026', 'Intuit Design for Delight'] as const;
 
 export const education = [
   { school: 'Halıcıoğlu Data Science Institute · UC San Diego', degree: 'B.S. Data Science', detail: 'Cognitive Science minor · Machine Learning specialization' },
-  { school: 'Silver Creek High School', degree: 'Class of 2025', detail: 'Varsity Golf Captain' }
+  { school: 'Silver Creek High School', degree: 'SEP 2021–JUN 2025', detail: 'Varsity Golf Captain' }
 ] as const;
 
 export const designWork = [
