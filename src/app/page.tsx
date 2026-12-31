@@ -1,48 +1,71 @@
+import Link from 'next/link';
 import Image from 'next/image';
-import { SiteHeader } from '@/components/SiteHeader';
-import { PixelButton } from '@/components/PixelButton';
-import { WorkshopCanvas } from '@/components/WorkshopCanvas';
-import { projects, socialLinks } from '@/content/site';
+import { PageFrame } from '@/components/PageFrame';
+import { PixelWorld } from '@/components/pixel-world/PixelWorld';
+import { ExperienceTimeline } from '@/components/ExperienceTimeline';
+import { ProjectEntry } from '@/components/projects/ProjectEntry';
+import { SectionHeading } from '@/components/SectionHeading';
+import { StarCollector } from '@/components/mini-game/StarCollector';
+import { designWork, projects, siteLinks } from '@/content/site';
 
 export default function HomePage() {
-  return <main>
-    <SiteHeader />
-    <section className="hero-stage" aria-labelledby="hero-title" id="workshop">
-      <div className="hero-titleboard" id="about">
-        <div className="hero-overline"><span>✿</span> A LITTLE PLACE TO MAKE THINGS <span>✿</span></div>
-        <h1 id="hero-title">hi, i&apos;m <span>urvi!</span></h1>
-        <p className="hero-subtitle">I build things with <em>data</em>, <em>code</em> &amp; <em>creativity.</em></p>
-        <div className="hero-meta"><span><i className="meta-dot" /> UC San Diego · Data Science + Cognitive Science (ML)</span><span>Seeking Summer 2027 <b>✦</b> Class of &apos;29</span></div>
-      </div>
-      <div className="scene-wrap">
-        <div className="scene-label scene-label--top"><span>URVI&apos;S WORKSHOP</span><span>DAY 001 · SAN DIEGO</span></div>
-        <div className="scene-frame">
-          <Image src="/images/workshop-scene.png" alt="" aria-hidden="true" fill priority sizes="(max-width: 760px) 96vw, 84vw" className="scene-image" />
-          <WorkshopCanvas />
+  return <PageFrame accent="pink">
+    <section className="home-hero" id="about" aria-labelledby="hero-title">
+      <div className="home-hero-inner content-width">
+        <div className="hero-copy">
+          <span className="hero-label"><span className="tiny-pixel" /> PLAYER 01</span>
+          <h1 id="hero-title">Hi, I&apos;m <span>Urvi!</span></h1>
+          <p className="hero-tagline">Building things with <strong>data</strong>, <strong>design</strong> &amp; <strong>code.</strong></p>
+          <div className="hero-facts">
+            <p><span className="fact-key">STUDYING AT</span><strong>UC San Diego</strong></p>
+            <p><span className="fact-key">FOCUS</span><strong>Data Science + Cognitive Science (ML)</strong></p>
+            <p><span className="fact-key">NEXT UP</span><strong>Seeking Summer 2027 internships</strong></p>
+          </div>
+          <div className="hero-actions">
+            <Link className="action-button action-button--pink" href="#engineering">Explore my work <span aria-hidden="true">↓</span></Link>
+            <a className="action-button action-button--paper" href={siteLinks.resume}>View résumé <span aria-hidden="true">↗</span></a>
+          </div>
+          <p className="hero-resume-note">Résumé available on request</p>
         </div>
-        <div className="scene-label scene-label--bottom"><span>DATA · DESIGN · LITTLE IDEAS</span><span>✦ <b>THE PIXELS ARE LISTENING</b></span></div>
+        <div className="world-column">
+          <div className="world-frame"><PixelWorld /><span className="world-corner world-corner--one" aria-hidden="true">PIXEL WORLD · 001</span><span className="world-corner world-corner--two" aria-hidden="true">UCSD ISLAND</span></div>
+          <div className="world-caption"><span><i className="world-dot" /> A small world, drawn in code</span><span>MOVE TO WANDER · CLICK TO POP</span></div>
+        </div>
       </div>
-      <div className="artwork-instructions"><span className="instruction-chip"><i>↔</i> WANDER YOUR CURSOR THROUGH THE SCENE</span><span className="instruction-chip instruction-chip--yellow"><i>✦</i> CLICK TO BURST &amp; REBUILD</span></div>
-      <a className="scroll-hint" href="#engineering"><span className="scroll-icon">↓</span> PROJECTS ARE DOWN THE HALL</a>
+      <div className="hero-ground" aria-hidden="true"><span /><span /><span /></div>
     </section>
 
-    <section className="intro-strip" id="about">
-      <span className="strip-icon" aria-hidden="true">✿</span>
-      <p>Somewhere between a tidy dataset and a tiny detail in an interface, <strong>there&apos;s a good question.</strong> I like finding it.</p>
-      <a href="https://github.com/uvasishtha" target="_blank" rel="noreferrer">A bit more about me <span aria-hidden="true">↗</span></a>
+    <section className="proof-band" aria-label="Selected experience and recognition">
+      <div className="content-width proof-band-inner"><span>FROM CAMPUS TO PRODUCTION</span><div><strong>nOps</strong><b>✳</b><strong>Grace Hopper Scholar 2026</strong><b>✳</b><strong>2× Hackathon Winner</strong></div><Link href="/experience">The longer story ↗</Link></div>
     </section>
 
-    <section className="work-section" id="engineering">
-      <div className="section-heading"><div><span className="section-kicker">THINGS I&apos;VE BEEN MAKING</span><h2>A few things from the bench<span>.</span></h2></div><span className="heading-doodle" aria-hidden="true">✳</span></div>
-      <div className="project-grid">{projects.map((project, index) => <a className={`project-card project-card--${project.color}`} href={project.href} key={project.name} target="_blank" rel="noreferrer">
-        <span className="project-number">0{index + 1} <span>↗</span></span>
-        <span className="project-kind">{project.kind}</span><h3>{project.name}</h3><p>{project.description}</p>
-        <span className="project-open">PEEK INSIDE <b>↗</b></span>
-      </a>)}</div>
+    <section className="section engineering-section" id="engineering">
+      <div className="content-width"><SectionHeading eyebrow="PROJECT INVENTORY · 01" title="Things I’ve been building" intro="Data tools, thoughtful software, and experiments that make messy problems easier to work with." link={{ href: '/engineering', label: 'All engineering projects' }} />
+        <div className="featured-projects">
+          <ProjectEntry project={projects[0]} index={0} featured />
+          <ProjectEntry project={projects[1]} index={1} />
+          <ProjectEntry project={projects[2]} index={2} />
+        </div>
+      </div>
     </section>
 
-    <section className="proof-strip" id="experience"><span>ALONG THE WAY</span><div><strong>nOps</strong><i>·</i><strong>Grace Hopper Scholar &apos;26</strong><i>·</i><strong>2× Hackathon Winner</strong></div><a href="https://github.com/uvasishtha" target="_blank" rel="noreferrer">GitHub profile ↗</a></section>
-    <section className="contact-band" id="contact"><div><span className="section-kicker">GOT A GOOD QUESTION?</span><h2>Let&apos;s make something <em>matter.</em></h2></div><PixelButton href="mailto:uvasishtha@ucsd.edu" variant="yellow">Write me a note ↗</PixelButton></section>
-    <footer className="site-footer" id="design"><span>Made with care in San Diego <b aria-hidden="true">✳</b></span><div>{socialLinks.map(link => <a key={link.label} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label} ↗</a>)}</div><span>© 2026 Urvi Vasishtha</span></footer>
-  </main>;
+    <section className="section experience-section" id="experience">
+      <div className="content-width"><SectionHeading eyebrow="QUEST LOG · REAL LIFE" title="Where I’ve put the work in" intro="The actual roles, teaching, and recognition behind the projects." link={{ href: '/experience', label: 'Experience details' }} /><ExperienceTimeline compact /></div>
+    </section>
+
+    <section className="section design-section" id="design">
+      <div className="content-width"><SectionHeading eyebrow="DESIGN STUDIO · 02" title="Make it useful. Make it feel right." intro="A couple of projects where clear communication and careful interaction matter as much as the implementation." link={{ href: '/design', label: 'Explore design work' }} />
+        <div className="case-study-grid">
+          <article className="case-study case-study--mudlily"><div className="case-study-meta"><span>01 / TEAM PRESENTATION</span><span>WEB REDESIGN</span></div><h3>{designWork[0].name}</h3><p>{designWork[0].description}</p><a className="mudlily-preview" href={designWork[0].href} target="_blank" rel="noreferrer" aria-label="Open MudLily Clay Studio website redesign presentation"><span className="mudlily-topline">MUDLILY <i>CLAY STUDIO</i></span><span className="mudlily-art" aria-hidden="true"><i /></span><span className="mudlily-preview-copy"><b>made slowly,<br />meant to stay.</b><small>Clay objects for everyday rituals</small></span><span className="mudlily-stamp">FORM / FUNCTION / FEELING</span></a><a className="case-link" href={designWork[0].href} target="_blank" rel="noreferrer">Explore case study <span aria-hidden="true">↗</span></a></article>
+          <article className="case-study case-study--advoc8"><div className="case-study-meta"><span>02 / PRODUCT DESIGN</span><span>HEALTHLINK WINNER</span></div><h3>{designWork[1].name}</h3><p>{designWork[1].description}</p><a className="advoc8-shot" href={designWork[1].href} target="_blank" rel="noreferrer"><Image src="/images/advoc8-dashboard.png" alt="Authentic Advoc8 sample dashboard interface, showing its navigation, setup reminder, and empty record state." fill sizes="(max-width: 760px) 100vw, 45vw" unoptimized loading="eager" /><span>OPEN SAMPLE DEMO ↗</span></a><a className="case-link" href={designWork[1].href} target="_blank" rel="noreferrer">Explore case study <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section className="section game-section" id="playground">
+      <div className="content-width game-layout"><div className="game-intro"><span className="retro-label">THE SMALL SIDE QUEST</span><h2>Star Collector</h2><p>A very optional twenty-second pixel detour. Catch a few stars, then get back to the good stuff.</p><span className="game-disclaimer">No scoreboards. Just a tiny break.</span></div><StarCollector /></div>
+    </section>
+
+    <section className="contact-ribbon" id="contact"><div className="content-width contact-ribbon-inner"><div><span className="retro-label">HAVE A GOOD ONE IN MIND?</span><h2>Let&apos;s make something matter.</h2></div><a className="action-button action-button--yellow" href={siteLinks.email}>Say hello <span aria-hidden="true">↗</span></a></div></section>
+  </PageFrame>;
 }
