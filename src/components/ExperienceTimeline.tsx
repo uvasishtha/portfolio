@@ -33,19 +33,19 @@ export function ExperienceTimeline() {
               const skills = 'skills' in entry ? entry.skills : undefined;
               const description = 'description' in entry ? entry.description : undefined;
               const featured = 'featured' in entry && entry.featured;
+              const period = 'period' in entry ? entry.period : undefined;
+              const role = 'role' in entry ? entry.role : undefined;
 
               if (recognition) return <ScrollReveal key={entry.name} delay={Math.min(entryIndex * 45, 270)}>
                 <article className="recognition-item">
-                  <span className="recognition-item__seal" aria-hidden="true" />
-                  <div><span className="experience-entry-label">{entry.period}</span><h3>{entry.name}</h3><p>{entry.role}</p></div>
+                  <div><h3>{entry.name}</h3>{role && <p>{role}{period ? ` · ${period}` : ''}</p>}</div>
                 </article>
               </ScrollReveal>;
 
               return <ScrollReveal key={entry.name} delay={Math.min(entryIndex * 65, 260)}>
-                <article className={`experience-card${featured ? ' experience-card--featured' : ''}`}>
-                  <div className="experience-card__meta"><span className="experience-card__seal" aria-hidden="true">{String(entryIndex + 1).padStart(2, '0')}</span><span>{entry.period}</span></div>
+                <article className={`experience-card${featured ? ' experience-card--featured' : ''}${!description?.length && !skills && !badges && !links ? ' experience-card--compact' : ''}`}>
                   <div className="experience-card__body">
-                    <div className="experience-card__title"><div><h3>{entry.name}</h3><p>{entry.role}</p></div>{featured && <span className="experience-card__flag">FEATURED NOTE</span>}</div>
+                    <div className="experience-card__title"><div><h3>{entry.name}</h3>{role && <p>{role}{period ? ` · ${period}` : ''}</p>}</div></div>
                     {description?.map((paragraph) => <p className="experience-card__description" key={paragraph}>{paragraph}</p>)}
                     {badges && <ul className="experience-badges" aria-label={`${entry.name} highlights`}>{badges.map((badge) => <li key={badge}>{badge}</li>)}</ul>}
                     {skills && <div className="experience-skills"><span>TOOLS & PRACTICE</span><ul>{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></div>}
@@ -61,7 +61,7 @@ export function ExperienceTimeline() {
 
     <section className="experience-education" aria-labelledby="education-title">
       <header><span className="experience-chapter__number">ROOTS</span><h2 id="education-title">Education</h2></header>
-      <div>{education.map((item) => <article key={item.school}><span className="experience-education__mark" aria-hidden="true" /><section><h3>{item.school}</h3><strong>{item.degree}</strong><p>{item.detail}</p></section></article>)}</div>
+      <div>{education.map((item) => <article key={item.school}><section><h3>{item.school}</h3><strong>{item.degree}</strong><p>{item.detail}</p></section></article>)}</div>
     </section>
   </>;
 }

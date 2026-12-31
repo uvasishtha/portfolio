@@ -83,7 +83,6 @@ export const experienceSections = [
         ],
         skills: ['Stakeholder Interviews', 'Brightwheel', 'Figma', 'Framer', 'Web Strategy']
       },
-      { name: 'Art of the Heart', role: 'Professional Experience', period: 'ADDITIONAL EXPERIENCE' }
     ]
   },
   {
@@ -104,8 +103,7 @@ export const experienceSections = [
         ]
       },
       {
-        name: 'UCSD Basement Founders Studio', role: 'Founder Program', period: 'UC SAN DIEGO',
-        description: ['Accepted through Advoc8.']
+        name: 'UCSD Basement Founders Studio', role: 'Accepted'
       }
     ]
   },
@@ -121,23 +119,23 @@ export const experienceSections = [
         description: ['Contributed to technical development initiatives within UC San Diego’s Women in Computing organization while collaborating with student developers and supporting the campus technology community.'],
         skills: ['Software Development', 'Collaboration', 'Git']
       },
-      { name: 'SASE', role: 'Publicity Intern', period: 'LEADERSHIP & COMMUNITY' },
-      { name: 'Girls Who Code', role: 'President', period: 'LEADERSHIP & COMMUNITY' },
-      { name: 'Varsity Golf', role: 'Captain', period: 'SPORT & COMMUNITY', description: ['Served as varsity golf captain. Golf is one of the ways I strengthen my focus and mental game.'] },
+      { name: 'SASE', role: 'Publicity Intern' },
+      { name: 'Girls Who Code', role: 'President' },
+      { name: 'Varsity Golf', role: 'Captain', description: ['Golf is one of the ways I strengthen my focus and mental game.'] },
       { name: 'The First Tee', role: 'Volunteer Instructor', period: '205+ VOLUNTEER HOURS' }
     ]
   },
   {
     id: 'research-recognition', title: 'Research & Recognition', accent: 'yellow',
     entries: [
-      { name: 'UCLA Sci + Art Lab', role: 'Research', period: 'RESEARCH' },
-      { name: 'Inspirit AI Honors Program', role: 'Honors Program', period: 'ARTIFICIAL INTELLIGENCE' },
+      { name: 'UCLA Sci + Art Lab', role: 'Research' },
+      { name: 'Inspirit AI Honors Program' },
       { name: 'Grace Hopper Celebration', role: 'Scholar', period: '2026 · SCHOLAR' },
-      { name: 'HealthLink Hackathon', role: 'Winner', period: 'HACKATHON RECOGNITION' },
-      { name: 'HumanityHacks', role: 'Winner', period: 'HACKATHON RECOGNITION' },
+      { name: 'HealthLink Hackathon', role: 'Winner' },
+      { name: 'HumanityHacks', role: 'Winner' },
       { name: 'AWS Certified Cloud Practitioner', role: 'Certification', period: 'ISSUED NOV 2026' },
-      { name: 'Intuit Design for Delight', role: 'Recognition', period: 'PRODUCT DESIGN' },
-      { name: 'President’s Volunteer Service Award', role: 'Award', period: 'VOLUNTEER SERVICE' }
+      { name: 'Intuit Design for Delight' },
+      { name: 'President’s Volunteer Service Award' }
     ]
   }
 ] as const;
