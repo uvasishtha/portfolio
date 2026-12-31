@@ -56,20 +56,37 @@ export const projects = [
 
 export const experiences = [
   {
-    place: 'nOps', role: 'Engineering', timeframe: 'PREVIOUS',
-    description: 'Shipped 20+ production PRs across backend engineering, reusable AWS Terraform infrastructure, CI/CD automation, and Google Cloud Marketplace integrations for a platform supporting approximately $5B in cloud spend.'
+    place: 'nOps', role: 'Engineering Intern', timeframe: 'JUN–OCT 2026',
+    description: 'Engineered full-stack features, intelligent automation, and multi-cloud infrastructure for the Clara platform. Architected 12+ React components, shipped 30+ production PRs, and built backend integrations for the GCP Commitment Manager Marketplace Build using WorkOS and JWT validation. Automated AWS provisioning with Terraform and GitHub Actions, and contributed to OTIS, a DevOps reliability agent integrated with Datadog and Slack.'
   },
   {
-    place: 'EDGE · UC San Diego', role: 'Community & teaching', timeframe: 'UC SAN DIEGO',
-    description: 'Connected 300+ high school students with 80+ undergraduate mentors, and led a web development and AI prompting workshop for 100+ attendees.'
+    place: 'Cornerstone Community Consultants', role: 'Tech Consulting · Tech Design', timeframe: 'JAN–OCT 2026',
+    description: 'Designed interfaces in Figma, translated them into responsive frontend experiences, and helped take projects from concept to live websites, including MudLily Clay Studio.'
   },
   {
-    place: 'Grace Hopper Celebration', role: 'Scholar', timeframe: '2026',
-    description: 'Selected as a Grace Hopper Celebration Scholar.'
+    place: 'Women in Computing at UCSD · EDGE', role: 'Director', timeframe: 'NOV 2025–OCT 2026',
+    description: 'Led EDGE, an engineering outreach program connecting 300+ high school students with 80+ undergraduate mentors.'
+  },
+  {
+    place: 'Valley Oak Montessori', role: 'Technology & Web Strategy Intern', timeframe: 'APR–AUG 2025',
+    description: 'Worked on technology and web strategy, with web development and React.js.'
+  },
+  {
+    place: 'Varsity Golf · The First Tee', role: 'Team Captain · Volunteer', timeframe: 'SPORT & COMMUNITY',
+    description: 'Served as varsity golf captain and volunteered with First Tee. Golf is one of the ways I strengthen my focus and mental game.'
+  },
+  {
+    place: 'Grace Hopper Celebration', role: 'Scholar', timeframe: 'AUG 2026',
+    description: 'Attending Grace Hopper Celebration 2026, sponsored by Women in Computing at UC San Diego.'
   }
 ] as const;
 
-export const recognitions = ['2× Hackathon Winner', 'AWS Certified Cloud Practitioner', 'Intuit Design for Delight'] as const;
+export const recognitions = ['2× Hackathon Winner', 'AWS Cloud Practitioner · Nov 2026', 'Intuit Design for Delight'] as const;
+
+export const education = [
+  { school: 'Halıcıoğlu Data Science Institute · UC San Diego', degree: 'B.S. Data Science', detail: 'Cognitive Science minor · Machine Learning specialization' },
+  { school: 'Silver Creek High School', degree: 'Class of 2025', detail: 'Varsity Golf Captain' }
+] as const;
 
 export const designWork = [
   {
