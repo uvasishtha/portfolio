@@ -1,8 +1,33 @@
 import { PageFrame } from '@/components/PageFrame';
+import { PixelSprite } from '@/components/PixelSprite';
+import { siteLinks } from '@/content/site';
+
+const strengths = [
+  ['01', 'Experience design', 'Start with the people using it.'],
+  ['02', 'Frontend engineering', 'Turn a clear idea into a real interface.'],
+  ['03', 'Data & machine learning', 'Look for signal, context, and useful patterns.']
+];
 
 export default function AboutPage() {
-  return <PageFrame accent="pink"><main className="inner-page"><div className="content-width">
-    <header className="page-intro"><span className="page-kicker">ABOUT</span><h1>A little about me</h1><p>I study Data Science at UC San Diego, with a Cognitive Science minor and a Machine Learning specialization.</p></header>
-    <div className="about-grid"><article className="paper-panel"><h2>Design was my starting point</h2><p>I first got interested in UX during my freshman year. I liked thinking about how a product feels to use: what makes a screen clear, and what helps someone move through it without friction.</p><p>As I took on more roles and started wearing more hats, I found myself curious about other parts of technology too. I moved from interface design into frontend work, engineering, data, and product thinking. That mix has made me adaptable: I can move between understanding a user problem, shaping an experience, and working through the technical details behind it.</p><p>I’ve designed in Figma and helped bring work like the MudLily Clay Studio redesign from concept to a live website. I’ve also shipped production engineering work at nOps and led EDGE, an engineering outreach program at UC San Diego.</p><p>Outside technology, I love golf. I was varsity golf captain and volunteered with First Tee. Golf has also been a way for me to strengthen my focus and mental game.</p></article><aside className="paper-panel"><h2>At a glance</h2><ul className="fact-list"><li><span>HOME BASE</span><strong>UC San Diego</strong></li><li><span>STUDYING</span><strong>Data Science · HDSI</strong></li><li><span>MINOR</span><strong>Cognitive Science</strong></li><li><span>FOCUS</span><strong>Machine Learning</strong></li><li><span>EMAIL</span><strong>uvasishtha@ucsd.edu</strong></li></ul></aside></div>
+  return <PageFrame accent="pink"><main className="inner-page inner-page--about"><div className="content-width">
+    <header className="page-intro page-intro--folio"><span className="page-kicker">PLAYER FILE · 01 / 06</span><h1>Hi, I&apos;m Urvi.</h1><p>A UX curious mind who kept following the questions into more of technology.</p></header>
+    <div className="profile-workbench">
+      <aside className="profile-card" aria-label="Urvi Vasishtha profile card">
+        <div className="profile-card__top"><span>PLAYER PROFILE</span><b>UCSD · 2026</b></div>
+        <div className="profile-portrait"><span className="portrait-sun" /><span className="portrait-shelf" /><span className="portrait-plant" /><span className="portrait-rug" /><span className="portrait-character"><PixelSprite name="profile" size={104} /></span><span className="portrait-badge">U</span></div>
+        <div className="profile-card__name"><span>PLAYER ONE</span><h2>Urvi Vasishtha</h2><p>She / Her · San Diego, CA</p></div>
+        <div className="profile-card__school"><i aria-hidden="true" /> Halıcıoğlu Data Science Institute<br /><b>University of California, San Diego</b></div>
+        <a className="profile-email" href={siteLinks.email}>uvasishtha@ucsd.edu <span aria-hidden="true">↗</span></a>
+        <div className="profile-card__seal"><span>ADAPTIVE</span><b>UX → CODE → DATA</b></div>
+      </aside>
+
+      <div className="profile-story">
+        <article className="profile-story__lead"><span className="story-index">THE SHORT VERSION <b>01</b></span><h2>I started by asking how a product <em>should feel.</em></h2><p>Freshman year, I got curious about UX: why some screens feel immediately clear, and how small choices can make a product easier to use.</p><p>That curiosity never stayed in one lane for long.</p></article>
+        <div className="path-map" aria-label="My path across technology">{strengths.map(([number, title, detail]) => <article className="path-node" key={number}><span>{number}</span><div><h3>{title}</h3><p>{detail}</p></div><i aria-hidden="true">✦</i></article>)}</div>
+        <article className="profile-story__chapter"><span className="story-index">THE WIDER VIEW <b>02</b></span><h2>More hats, more ways to help.</h2><p>As I took on more roles and got hands-on with more of the tech stack, I became interested in the systems behind the screen too. I moved from UX into frontend, engineering, data, and product work. That range helps me adapt to what a project needs, from understanding a user problem to working through the technical details.</p><p>I&apos;ve designed in Figma, helped bring the MudLily Clay Studio redesign from concept to a live website, shipped production engineering work at nOps, and led EDGE at UC San Diego.</p></article>
+        <aside className="profile-hobby"><span className="golf-mark" aria-hidden="true" /><div><span className="story-index">OFF THE CLOCK <b>03</b></span><h2>Golf keeps me grounded.</h2><p>I love golf, served as varsity team captain, and volunteered with First Tee. It&apos;s a fun way for me to strengthen my focus and mental game.</p></div><span className="profile-hobby__stamp">FAIRWAY<br />FOCUS</span></aside>
+        <section className="profile-facts"><div><span>STUDYING</span><b>B.S. Data Science</b></div><div><span>MINOR</span><b>Cognitive Science</b></div><div><span>FOCUS</span><b>Machine Learning</b></div></section>
+      </div>
+    </div>
   </div></main></PageFrame>;
 }
