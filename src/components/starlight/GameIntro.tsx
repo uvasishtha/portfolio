@@ -72,13 +72,13 @@ export function GameIntro() {
     setVisible(false);
   };
 
-  return <div className="game-intro" role="status" aria-label="Entering Starlight Workshop">
+  return <div className="game-intro" role="status" aria-label="Loading Urvi Vasishtha’s Starlight Workshop">
     <div className="intro-sky" aria-hidden="true" />
     <div className="intro-content">
       <span className="intro-kicker">A POCKET-SIZED PLACE TO MAKE THINGS</span>
       <canvas ref={canvas} className="intro-monogram" aria-hidden="true" />
-      <h2>Starlight <em>Workshop</em></h2>
-      <p>URVI VASISHTHA · DATA SCIENCE @ UC SAN DIEGO</p>
+      <h2>Urvi <em>Vasishtha</em></h2>
+      <p>STARLIGHT WORKSHOP · DATA SCIENCE @ UC SAN DIEGO</p>
     <div className="intro-progress" aria-hidden="true">{Array.from({ length: 18 }, (_, index) => <i key={index} style={{ animationDelay: `${1420 + index * 29}ms` }} />)}</div>
       <span className="intro-loading">WAKING UP THE WORKSHOP</span>
     </div>
