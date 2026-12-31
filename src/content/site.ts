@@ -54,34 +54,93 @@ export const projects = [
   }
 ] as const;
 
-export const experiences = [
+export const experienceSections = [
   {
-    place: 'nOps', role: 'Engineering Intern', timeframe: 'JUN–OCT 2026',
-    description: 'Engineered full-stack features, intelligent automation, and multi-cloud infrastructure for the Clara platform. Architected 12+ React components, shipped 30+ production PRs, and built backend integrations for the GCP Commitment Manager Marketplace Build using WorkOS and JWT validation. Automated AWS provisioning with Terraform and GitHub Actions, and contributed to OTIS, a DevOps reliability agent integrated with Datadog and Slack.'
+    id: 'professional', title: 'Professional Experience', accent: 'pink',
+    entries: [
+      {
+        name: 'nOps', role: 'Data & Engineering Intern', period: 'JUN–OCT 2026', featured: true,
+        description: [
+          'Developed full-stack features, intelligent automation, and multi-cloud infrastructure for Clara, a cloud optimization platform with visibility into $5B in cloud spend. Built 12+ React components, implemented Google Cloud Marketplace integrations, and automated AWS infrastructure through Terraform and GitHub Actions.',
+          'Collaborated with product and engineering stakeholders to improve platform workflows, identify usability gaps, and translate operational requirements into production-ready solutions.'
+        ],
+        skills: ['React', 'REST APIs', 'AWS', 'GCP', 'Terraform', 'CI/CD', 'Product Requirements']
+      },
+      {
+        name: 'Cornerstone Community Consultants', role: 'Technical & Product Consultant', period: 'JAN–OCT 2026', featured: true,
+        description: [
+          'Led customer research and UX/UI design initiatives for MudLily Clay Studio, analyzing 300+ survey responses to identify customer needs, purchasing behaviors, and digital experience opportunities.',
+          'Translated research into user flows, wireframes, interactive prototypes, and strategic recommendations using Figma and Framer. Presented findings directly to the client and supported improvements that remained in use for 8+ months.'
+        ],
+        skills: ['UX Research', 'Product Strategy', 'Survey Analytics', 'Figma', 'Framer', 'Prototyping'],
+        links: [{ label: 'Complete MudLily case study', href: 'https://www.figma.com/deck/qZXi5pBrQvunWJEaUOAL8Y' }]
+      },
+      {
+        name: 'Valley Oak Montessori', role: 'Technology & Web Strategy Intern', period: 'APR–AUG 2025',
+        description: [
+          'Conducted stakeholder interviews with eight teachers to understand operational workflows and identify technology improvement opportunities.',
+          'Digitized 17 months of curriculum data using Brightwheel and translated stakeholder requirements into responsive website designs and prototypes using Figma and Framer.'
+        ],
+        skills: ['Stakeholder Interviews', 'Brightwheel', 'Figma', 'Framer', 'Web Strategy']
+      },
+      { name: 'Art of the Heart', role: 'Professional Experience', period: 'ADDITIONAL EXPERIENCE' }
+    ]
   },
   {
-    place: 'Cornerstone Community Consultants', role: 'Tech Consulting · Tech Design', timeframe: 'JAN–OCT 2026',
-    description: 'Designed interfaces in Figma, translated them into responsive frontend experiences, and helped take projects from concept to live websites, including MudLily Clay Studio.'
+    id: 'entrepreneurship', title: 'Entrepreneurship', accent: 'lavender',
+    entries: [
+      {
+        name: 'Advoc8', role: 'Technical Founder', period: 'DEC 2026–PRESENT', featured: true,
+        description: [
+          'Founded an AI-enabled patient advocacy platform that transforms everyday symptom records into structured health trends and evidence briefs.',
+          'Lead product strategy, user experience design, feature prioritization, technical architecture, and MVP development. Currently refining the product and preparing for beta testing through UC San Diego’s Basement Founders Studio.'
+        ],
+        skills: ['Product Management', 'UX/UI', 'User Flow Mapping', 'Full-Stack Development', 'AI Integration'],
+        badges: ['HealthLink Hackathon Winner', 'Accepted into Basement Founders Studio'],
+        links: [
+          { label: 'Design case study', href: '/design#advoc8' },
+          { label: 'GitHub repository', href: 'https://github.com/uvasishtha/advoc8' },
+          { label: 'Live demo', href: 'https://advoc8-five.vercel.app' }
+        ]
+      },
+      {
+        name: 'UCSD Basement Founders Studio', role: 'Founder Program', period: 'UC SAN DIEGO',
+        description: ['Accepted through Advoc8.']
+      }
+    ]
   },
   {
-    place: 'Women in Computing at UCSD · EDGE', role: 'Director', timeframe: 'NOV 2025–OCT 2026',
-    description: 'Led EDGE, an engineering outreach program connecting 300+ high school students with 80+ undergraduate mentors.'
+    id: 'leadership', title: 'Leadership & Community', accent: 'green',
+    entries: [
+      {
+        name: 'EDGE · Women in Computing at UCSD', role: 'Director & Outreach Chair', period: 'OCT 2026–PRESENT', featured: true,
+        description: ['Direct one of Southern California’s largest engineering outreach programs, connecting 300+ high school students with 80+ undergraduate mentors. Oversee program operations, volunteer coordination, corporate partnerships, sponsorship development, grant initiatives, and cross-functional collaboration. Help create accessible opportunities for students to explore engineering and technology.']
+      },
+      {
+        name: 'Women in Computing at UCSD', role: 'Tech Development Intern', period: 'TECH DEVELOPMENT',
+        description: ['Contributed to technical development initiatives within UC San Diego’s Women in Computing organization while collaborating with student developers and supporting the campus technology community.'],
+        skills: ['Software Development', 'Collaboration', 'Git']
+      },
+      { name: 'SASE', role: 'Publicity Intern', period: 'LEADERSHIP & COMMUNITY' },
+      { name: 'Girls Who Code', role: 'President', period: 'LEADERSHIP & COMMUNITY' },
+      { name: 'Varsity Golf', role: 'Captain', period: 'SPORT & COMMUNITY', description: ['Served as varsity golf captain. Golf is one of the ways I strengthen my focus and mental game.'] },
+      { name: 'The First Tee', role: 'Volunteer Instructor', period: '205+ VOLUNTEER HOURS' }
+    ]
   },
   {
-    place: 'Valley Oak Montessori', role: 'Technology & Web Strategy Intern', timeframe: 'APR–AUG 2025',
-    description: 'Worked on technology and web strategy, with web development and React.js.'
-  },
-  {
-    place: 'Varsity Golf · The First Tee', role: 'Team Captain · Volunteer', timeframe: 'SPORT & COMMUNITY',
-    description: 'Served as varsity golf captain and volunteered with First Tee. Golf is one of the ways I strengthen my focus and mental game.'
-  },
-  {
-    place: 'Grace Hopper Celebration', role: 'Scholar', timeframe: 'AUG 2026',
-    description: 'Grace Hopper Celebration Scholar, sponsored by Women in Computing at UC San Diego.'
+    id: 'research-recognition', title: 'Research & Recognition', accent: 'yellow',
+    entries: [
+      { name: 'UCLA Sci + Art Lab', role: 'Research', period: 'RESEARCH' },
+      { name: 'Inspirit AI Honors Program', role: 'Honors Program', period: 'ARTIFICIAL INTELLIGENCE' },
+      { name: 'Grace Hopper Celebration', role: 'Scholar', period: '2026 · SCHOLAR' },
+      { name: 'HealthLink Hackathon', role: 'Winner', period: 'HACKATHON RECOGNITION' },
+      { name: 'HumanityHacks', role: 'Winner', period: 'HACKATHON RECOGNITION' },
+      { name: 'AWS Certified Cloud Practitioner', role: 'Certification', period: 'ISSUED NOV 2026' },
+      { name: 'Intuit Design for Delight', role: 'Recognition', period: 'PRODUCT DESIGN' },
+      { name: 'President’s Volunteer Service Award', role: 'Award', period: 'VOLUNTEER SERVICE' }
+    ]
   }
 ] as const;
-
-export const recognitions = ['2× Hackathon Winner', 'AWS Certified Cloud Practitioner · Nov 2026', 'Intuit Design for Delight'] as const;
 
 export const education = [
   { school: 'Halıcıoğlu Data Science Institute · UC San Diego', degree: 'B.S. Data Science', detail: 'Cognitive Science minor · Machine Learning specialization' },
