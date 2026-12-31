@@ -17,7 +17,7 @@ export function StarlightWorkshop() {
   const [night, setNight] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const active = navigation.find(item => item.label === hovered) ?? navigation.find(item => item.href === pathname) ?? null;
-  const liveBuilds = projects.filter(project => project.name === 'WattWise SD' || project.name === 'TritonBudget');
+  const liveBuilds = projects.filter(project => project.name === 'WattWise SD' || project.name === 'Heatrace');
 
   const tilt = (event: PointerEvent<HTMLAnchorElement>) => {
     const card = event.currentTarget, rect = card.getBoundingClientRect();
@@ -99,7 +99,7 @@ export function StarlightWorkshop() {
                 <span className="game-inventory__corner" aria-hidden="true" />
               </Link>)}
             </nav>
-            <section className="featured-builds" aria-label="Live project demos"><div className="featured-builds__heading"><span>LIVE BUILDS</span><b>TRY IT OUT ↗</b></div>{liveBuilds.map(project => 'demo' in project && project.demo ? <a className={`featured-build featured-build--${project.accent}`} href={project.demo} target="_blank" rel="noreferrer" key={project.name}><span className="featured-build__sigil" aria-hidden="true">{project.name === 'WattWise SD' ? 'ϟ' : 'T'}</span><span><b>{project.name}</b><small>{project.name === 'WattWise SD' ? 'Energy insights' : 'Personal finance'}</small></span><i aria-hidden="true">↗</i></a> : null)}</section>
+            <section className="featured-builds" aria-label="Live project demos"><div className="featured-builds__heading"><span>LIVE BUILDS</span><b>TRY IT OUT ↗</b></div>{liveBuilds.map(project => 'demo' in project && project.demo ? <a className={`featured-build featured-build--${project.accent}`} href={project.demo} target="_blank" rel="noreferrer" key={project.name}><span className="featured-build__sigil" aria-hidden="true">{project.name === 'WattWise SD' ? 'ϟ' : 'H'}</span><span><b>{project.name}</b><small>{project.name === 'WattWise SD' ? 'Energy insights' : 'AI usage analytics'}</small></span><i aria-hidden="true">↗</i></a> : null)}</section>
             <div className="inventory-readout" aria-live="polite">
               <span className="inventory-readout__label">{active ? `SELECTED · ${String(navigation.indexOf(active) + 1).padStart(2, '0')}` : 'SELECT AN ITEM'}</span>
               <p>{active?.detail ?? 'Pick a pocket to open a portfolio page.'}</p>
