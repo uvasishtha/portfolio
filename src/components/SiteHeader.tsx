@@ -2,71 +2,44 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { BrandMark } from '@/components/BrandMark';
+import { PixelSprite } from '@/components/PixelSprite';
+import { navigation, siteLinks } from '@/content/site';
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [sound, setSound] = useState(false);
-  const enabled = useRef(false);
-  const audio = useRef<AudioContext | null>(null);
-
-  const tick = () => {
-    try {
-      const context = audio.current ??= new AudioContext();
-      if (context.state === 'suspended') void context.resume();
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      const now = context.currentTime;
-      oscillator.type = 'triangle';
-      oscillator.frequency.setValueAtTime(620, now);
-      oscillator.frequency.setValueAtTime(830, now + .035);
-      gain.gain.setValueAtTime(.035, now);
-      gain.gain.exponentialRampToValueAtTime(.001, now + .085);
-      oscillator.connect(gain);
-      gain.connect(context.destination);
-      oscillator.start(now);
-      oscillator.stop(now + .09);
-      oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
-    } catch { /* Audio is an optional enhancement. */ }
+  const [hovered, setHovered] = useState<string | null>(null);
+  const current = navigation.find(item => pathname === item.href) ?? null;
+  const active = navigation.find(item => item.label === hovered) ?? current;
+  const tilt = (event: ReactPointerEvent<HTMLAnchorElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    event.currentTarget.style.setProperty('--mag-x', `${x * 10}px`);
+    event.currentTarget.style.setProperty('--mag-y', `${y * 7}px`);
+    event.currentTarget.style.setProperty('--tilt-x', `${-y * 13}deg`);
+    event.currentTarget.style.setProperty('--tilt-y', `${x * 17}deg`);
+    event.currentTarget.style.setProperty('--shine-x', `${((x + .5) * 100).toFixed(1)}%`);
+    event.currentTarget.style.setProperty('--shine-y', `${((y + .5) * 100).toFixed(1)}%`);
   };
-
-  useEffect(() => {
-    let restore = 0;
-    try {
-      const saved = localStorage.getItem('workshop-sound') === 'on';
-      enabled.current = saved;
-      restore = requestAnimationFrame(() => setSound(saved));
-    } catch { /* Storage may be unavailable. */ }
-    const click = (event: MouseEvent) => {
-      if (enabled.current && event.target instanceof Element && event.target.closest('a, button')) tick();
-    };
-    document.addEventListener('click', click);
-    return () => {
-      cancelAnimationFrame(restore);
-      document.removeEventListener('click', click);
-      if (audio.current) { void audio.current.close(); audio.current = null; }
-    };
-  }, []);
-
-  const toggleSound = () => {
-    const next = !enabled.current;
-    enabled.current = next;
-    setSound(next);
-    try { localStorage.setItem('workshop-sound', next ? 'on' : 'off'); } catch { /* Optional storage. */ }
+  const relax = (event: { currentTarget: HTMLAnchorElement }) => {
+    ['--mag-x', '--mag-y', '--tilt-x', '--tilt-y', '--shine-x', '--shine-y'].forEach(name => event.currentTarget.style.removeProperty(name));
   };
-
-  const links = [
-    ['Work', '/#work'], ['Experience', '/#experience'], ['Design', '/#design'], ['About', '/#about']
-  ];
-  return <header className="site-header workshop-header">
-    <Link className="brand" href="/" aria-label="Urvi Vasishtha home" onClick={() => setOpen(false)}><BrandMark /><span className="brand-name">Urvi Vasishtha</span></Link>
-    <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
-    <nav id="site-navigation" className={`workshop-nav${open ? ' is-open' : ''}`} aria-label="Main navigation">
-      {links.map(([label, href]) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
-      <Link className="nav-contact" href="/#contact" aria-current={pathname === '/contact' ? 'page' : undefined} onClick={() => setOpen(false)}>Contact <span aria-hidden="true">↗</span></Link>
+  const activate = (event: ReactPointerEvent<HTMLAnchorElement>) => {
+    window.dispatchEvent(new CustomEvent('cursor-burst', { detail: { x: event.clientX, y: event.clientY } }));
+  };
+  return <header className="site-header">
+    <Link className="brand" href="/" aria-label="Urvi Vasishtha home" onClick={() => setOpen(false)}><BrandMark /><span className="brand-name">urvi vasishtha</span></Link>
+    <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen(value => !value)}><span aria-hidden="true">{open ? '×' : '≡'}</span><span>{open ? 'Close' : 'Menu'}</span></button>
+    <nav id="site-navigation" className={`inventory-nav${open ? ' is-open' : ''}`} aria-label="Portfolio inventory navigation">
+      {navigation.map(item => <Link key={item.href} href={item.href} className={`nav-link nav-link--${item.color} nav-link--${item.icon}${pathname === item.href ? ' is-current' : ''}`} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => setOpen(false)} onPointerEnter={() => { setHovered(item.label); window.dispatchEvent(new CustomEvent('inventory-hover', { detail: item.label })); }} onPointerMove={tilt} onPointerDown={activate} onPointerLeave={event => { relax(event); setHovered(null); window.dispatchEvent(new CustomEvent('inventory-hover', { detail: '' })); }} onFocus={() => { setHovered(item.label); window.dispatchEvent(new CustomEvent('inventory-hover', { detail: item.label })); }} onBlur={event => { relax(event); setHovered(null); window.dispatchEvent(new CustomEvent('inventory-hover', { detail: '' })); }}>
+        <PixelSprite name={item.icon} size={26} /><span>{item.label}</span>
+      </Link>)}
+      <span className="inventory-description"><i>{active ? String(navigation.indexOf(active) + 1).padStart(2, '0') : 'HOME'}</i>{active?.detail ?? 'Choose a pocket to explore.'}</span>
     </nav>
-    <button className="sound-toggle" type="button" aria-pressed={sound} onClick={toggleSound} aria-label={sound ? 'Mute interface sounds' : 'Enable interface sounds'}><span aria-hidden="true">{sound ? '♪' : '♩'}</span> Sound {sound ? 'on' : 'off'}</button>
+    <div className="header-actions"><a href={siteLinks.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href={siteLinks.linkedIn} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
   </header>;
 }
