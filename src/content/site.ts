@@ -115,7 +115,7 @@ export const experienceSections = [
         description: ['Direct one of Southern California’s largest engineering outreach programs, connecting 300+ high school students with 80+ undergraduate mentors. Oversee program operations, volunteer coordination, corporate partnerships, sponsorship development, grant initiatives, and cross-functional collaboration. Help create accessible opportunities for students to explore engineering and technology.']
       },
       {
-        name: 'Women in Computing at UCSD', role: 'Tech Development Intern', period: 'TECH DEVELOPMENT',
+        name: 'Women in Computing at UCSD', role: 'Tech Development Intern', wide: true,
         description: ['Contributed to technical development initiatives within UC San Diego’s Women in Computing organization while collaborating with student developers and supporting the campus technology community.'],
         skills: ['Software Development', 'Collaboration', 'Git']
       },
@@ -130,7 +130,7 @@ export const experienceSections = [
     entries: [
       { name: 'UCLA Sci + Art Lab', role: 'Research' },
       { name: 'Inspirit AI Honors Program' },
-      { name: 'Grace Hopper Celebration', role: 'Scholar', period: '2026 · SCHOLAR' },
+      { name: 'Grace Hopper Celebration', role: 'Scholar', period: '2026' },
       { name: 'HealthLink Hackathon', role: 'Winner' },
       { name: 'HumanityHacks', role: 'Winner' },
       { name: 'AWS Certified Cloud Practitioner', role: 'Certification', period: 'ISSUED NOV 2026' },
