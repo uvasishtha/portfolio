@@ -7,7 +7,7 @@ export default function HomePage() {
       <section className="home-intro" aria-labelledby="hero-title">
         <span className="intro-overline">UX ROOTS · ENGINEERING CURIOSITY</span>
         <h1 id="hero-title">hi, i&apos;m <span>urvi.</span></h1>
-        <p>Design-minded, engineering-curious. <b>Making useful things for people.</b></p>
+        <p>I think about <b>how it feels, works, and scales.</b></p>
         <span className="hero-school">Data Science @ HDSI, UC San Diego</span>
       </section>
       <PixelCompanion />
