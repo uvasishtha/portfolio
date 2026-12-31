@@ -16,6 +16,6 @@ export function PixelCompanion() {
 
   return <div className="companion-scene">
     <canvas ref={canvasRef} className="companion-canvas" aria-label="Pixel courier. Click or press Enter to say hello; drag to move it; it follows the pointer, chases stars, and eventually falls asleep." role="button" tabIndex={0}>A tiny pixel courier in the workshop.</canvas>
-    <span className="companion-speech" aria-hidden="true">my pocket pal</span>
+    <span className="companion-speech" aria-hidden="true">hi there!</span>
   </div>;
 }

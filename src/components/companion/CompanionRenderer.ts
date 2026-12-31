@@ -21,7 +21,7 @@ export class CompanionRenderer {
   private dragging = false;
   private dragOffset = { x: 0, y: 0 };
   private x = 238;
-  private y = 135;
+  private y = 146;
   private vx = 0;
   private vy = 0;
   private squash = 0;
@@ -105,6 +105,82 @@ export class CompanionRenderer {
     this.ctx.fillRect(Math.round(x), Math.round(y), size, size);
   }
 
+  private drawRoom() {
+    const ctx = this.ctx;
+    ctx.fillStyle = '#fff4dd';
+    ctx.fillRect(0, 0, W, H);
+
+    // A window with a tiny pixel-cloud puts the sprite in a place, not on a blank canvas.
+    ctx.fillStyle = '#b77b4f';
+    ctx.fillRect(43, 48, 95, 78);
+    ctx.fillStyle = '#e2ae72';
+    ctx.fillRect(48, 53, 85, 68);
+    ctx.fillStyle = '#89cfe9';
+    ctx.fillRect(54, 59, 73, 55);
+    ctx.fillStyle = '#acd9e7';
+    ctx.fillRect(59, 64, 63, 44);
+    ctx.fillStyle = '#fff9ea';
+    ctx.fillRect(70, 73, 17, 5);
+    ctx.fillRect(76, 68, 13, 5);
+    ctx.fillStyle = '#9acb79';
+    ctx.fillRect(54, 99, 73, 15);
+    ctx.fillRect(54, 94, 18, 5);
+    ctx.fillRect(101, 94, 26, 5);
+    ctx.fillStyle = '#b77b4f';
+    ctx.fillRect(88, 59, 5, 55);
+    ctx.fillRect(54, 84, 73, 5);
+
+    // The shelf keeps three tiny, authored workshop objects in view.
+    ctx.fillStyle = 'rgba(101,69,49,.09)';
+    ctx.fillRect(333, 108, 105, 7);
+    ctx.fillStyle = '#b77b4f';
+    ctx.fillRect(329, 103, 110, 8);
+    ctx.fillStyle = '#e2ae72';
+    ctx.fillRect(334, 103, 100, 3);
+    // Folded paper stack.
+    ctx.fillStyle = '#654531';
+    ctx.fillRect(344, 83, 22, 20);
+    ctx.fillStyle = '#fff9ea';
+    ctx.fillRect(347, 81, 16, 19);
+    ctx.fillStyle = '#bea6eb';
+    ctx.fillRect(350, 85, 10, 3);
+    ctx.fillStyle = '#f58baa';
+    ctx.fillRect(350, 91, 8, 2);
+    // An inky blue book with a butter-yellow page edge.
+    ctx.fillStyle = '#654531';
+    ctx.fillRect(374, 80, 19, 23);
+    ctx.fillStyle = '#89cfe9';
+    ctx.fillRect(376, 80, 14, 20);
+    ctx.fillStyle = '#fff4dd';
+    ctx.fillRect(380, 84, 7, 2);
+    // A sprout in a strawberry-pink pot.
+    ctx.fillStyle = '#f58baa';
+    ctx.fillRect(403, 93, 19, 10);
+    ctx.fillRect(406, 90, 13, 3);
+    ctx.fillStyle = '#654531';
+    ctx.fillRect(403, 100, 19, 3);
+    ctx.fillStyle = '#80b966';
+    ctx.fillRect(410, 83, 5, 10);
+    ctx.fillRect(405, 84, 5, 5);
+    ctx.fillRect(415, 80, 5, 6);
+
+    // Warm floorboards are only a few quiet pixel lines under the courier.
+    ctx.fillStyle = '#e9d8b8';
+    ctx.fillRect(0, 192, W, 68);
+    ctx.fillStyle = '#b77b4f';
+    ctx.fillRect(0, 190, W, 3);
+    ctx.fillStyle = '#e2ae72';
+    ctx.fillRect(0, 193, W, 2);
+    ctx.fillStyle = 'rgba(101,69,49,.09)';
+    for (let y = 205; y < H; y += 18) {
+      ctx.fillRect(0, y, W, 1);
+      ctx.fillRect((y * 13) % 92, y + 1, 2, 2);
+    }
+    ctx.fillStyle = 'rgba(183,123,79,.10)';
+    ctx.fillRect(162, 222, 14, 2);
+    ctx.fillRect(311, 240, 10, 2);
+  }
+
   private addStar(x = 125 + Math.random() * 230, y = 100 + Math.random() * 38, fromVisitor = true) {
     const color = starColors[Math.floor(Math.random() * starColors.length)];
     this.stars.push({ x, y, vx: 0, vy: 0, life: 3, color, size: 5 });
@@ -127,12 +203,12 @@ export class CompanionRenderer {
   private update(delta: number) {
     if (!this.reducedMotion && !this.dragging) {
       let targetX = 238 + Math.sin(this.time * .35) * 34;
-      let targetY = 135 + Math.sin(this.time * 1.4) * 2;
+      let targetY = 146 + Math.sin(this.time * 1.4) * 2;
       const liveStar = this.stars.find(star => star.life > 0);
       if (liveStar && !this.pointer) { targetX = liveStar.x; targetY = liveStar.y + 29; }
       if (this.pointer && Math.abs(this.pointer.x - this.x) > 48) targetX = Math.max(105, Math.min(375, this.pointer.x));
       const asleep = this.time - this.lastActivity > 13;
-      if (asleep) { targetX = this.x; targetY = 145; }
+      if (asleep) { targetX = this.x; targetY = 153; }
       this.vx += (targetX - this.x) * 12 * delta;
       this.vy += (targetY - this.y) * 12 * delta;
       this.vx *= Math.exp(-5 * delta);
@@ -145,8 +221,24 @@ export class CompanionRenderer {
     for (const star of this.stars) {
       const dx = this.x - star.x;
       const dy = this.y - star.y;
-      if (!this.pointer && Math.hypot(dx, dy) < 28) { star.life = 0; this.squashVelocity = -4.5; }
-      star.life -= delta * .24;
+      if (!this.pointer && star.size > 2 && Math.hypot(dx, dy) < 28) {
+        star.life = 0;
+        this.squashVelocity = -4.5;
+        if (!this.reducedMotion) {
+          for (let index = 0; index < 7; index++) {
+            const angle = index * Math.PI * 2 / 7;
+            this.stars.push({ x: this.x, y: this.y - 8, vx: Math.cos(angle) * 34, vy: Math.sin(angle) * 34 - 12, life: .62, color: star.color, size: 2 });
+          }
+        }
+      }
+      if (star.size === 2) {
+        star.x += star.vx * delta;
+        star.y += star.vy * delta;
+        star.vy += 58 * delta;
+        star.life -= delta * 1.5;
+      } else {
+        star.life -= delta * .24;
+      }
     }
     this.stars = this.stars.filter(star => star.life > 0);
     if (this.time > this.nextStar && this.time - this.lastActivity < 13) {
@@ -163,7 +255,7 @@ export class CompanionRenderer {
     const scaleY = 1 - Math.max(-.24, Math.min(.24, this.squash));
     this.ctx.save();
     this.ctx.translate(this.x, this.y + bob);
-    this.ctx.scale(scaleX, scaleY);
+    this.ctx.scale(scaleX * 1.2, scaleY * 1.2);
     this.ctx.translate(-40, -40);
     // Little plum-shaped courier, with a leaf cap and a mail pouch: intentionally asymmetrical.
     body.forEach((row, y) => [...row].forEach((pixel, x) => { if (colors[pixel]) this.pixel(x * 5, y * 5, colors[pixel], 5); }));
@@ -185,9 +277,13 @@ export class CompanionRenderer {
         this.pixel(52, 57, '#ffd5df', 5);
       }
     }
-    // The pouch has a single bright pixel that changes with the hovered inventory slot.
+    // The tiny mail pouch has a clasp that changes with the hovered inventory slot.
+    this.ctx.fillStyle = '#654531';
+    this.ctx.fillRect(10, 58, 15, 12);
+    this.ctx.fillStyle = '#b77b4f';
+    this.ctx.fillRect(12, 59, 11, 9);
     const charm = this.mood === 'bright' ? '#ffd66b' : this.mood === 'curious' ? '#89cfe9' : this.mood === 'thoughtful' ? '#bea6eb' : '#fff4dd';
-    this.pixel(42, 68, charm, 4);
+    this.pixel(17, 61, charm, 4);
     this.ctx.restore();
     this.ctx.fillStyle = 'rgba(71,81,56,.12)';
     this.ctx.fillRect(Math.round(this.x - 31), Math.round(this.y + 48), 63, 5);
@@ -201,6 +297,10 @@ export class CompanionRenderer {
   }
 
   private drawStar(star: Pixel) {
+    if (star.size === 2) {
+      this.pixel(star.x, star.y, star.color, 2);
+      return;
+    }
     const pulse = this.reducedMotion ? 0 : Math.sin(this.time * 7 + star.x) * 1;
     const x = Math.round(star.x);
     const y = Math.round(star.y + pulse);
@@ -215,27 +315,11 @@ export class CompanionRenderer {
     this.canvas.width = W;
     this.canvas.height = H;
     this.ctx.imageSmoothingEnabled = false;
-    this.ctx.fillStyle = '#fff4dd';
-    this.ctx.fillRect(0, 0, W, H);
-    // Two hand-coded, quiet contour paths help the companion feel grounded in its own little room.
-    this.ctx.strokeStyle = 'rgba(101, 69, 49, .09)';
-    this.ctx.lineWidth = 1;
-    for (let line = 0; line < 6; line++) {
-      this.ctx.beginPath();
-      for (let x = 16; x < W - 16; x += 8) {
-        const y = 40 + line * 28 + Math.sin(x * .023 + line * .8) * (8 + line * 2);
-        if (x === 16) this.ctx.moveTo(x, Math.round(y)); else this.ctx.lineTo(x, Math.round(y));
-      }
-      this.ctx.stroke();
-    }
+    this.drawRoom();
     this.ctx.fillStyle = 'rgba(181,124,77,.08)';
     for (let index = 0; index < 22; index++) this.ctx.fillRect(22 + (index * 71) % 430, 19 + (index % 3) * 7, 2, 2);
     for (const star of this.stars) this.drawStar(star);
     this.drawCharacter();
-    this.ctx.fillStyle = '#8a705c';
-    this.ctx.font = '12px VT323, monospace';
-    this.ctx.fillText(this.dragging ? 'easy does it' : 'hi there', 18, H - 15);
-    this.ctx.fillText('made of little pixels', W - 130, H - 15);
     void delta;
   }
 
