@@ -26,7 +26,7 @@ export const projects = [
     description: 'A tool for extracting utility bill data, exploring time-of-use consumption, and comparing load-redistribution savings scenarios, with Gemini-powered recommendations.',
     stack: ['Next.js', 'TypeScript', 'Gemini API', 'Vitest'],
     detail: '128 passing tests across 8 test files, per the project README.',
-    href: 'https://github.com/uvasishtha/wattwise-sd', accent: 'pink'
+    href: 'https://github.com/uvasishtha/wattwise-sd', demo: 'https://wattwise-sandiego.vercel.app', accent: 'pink'
   },
   {
     name: 'Heatrace', category: 'ENGINEERING INTELLIGENCE',
@@ -50,7 +50,7 @@ export const projects = [
     name: 'TritonBudget', category: 'FULL-STACK PRODUCT',
     description: 'A personal finance platform combining email monitoring, expense processing, relational data, and authenticated user workflows.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Auth.js'],
-    href: 'https://github.com/uvasishtha/tritonbudget', accent: 'peach'
+    href: 'https://github.com/uvasishtha/tritonbudget', demo: 'https://tritonbudget.vercel.app', accent: 'peach'
   }
 ] as const;
 
