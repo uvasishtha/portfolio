@@ -8,7 +8,6 @@ import { BrandMark } from '@/components/BrandMark';
 import { siteLinks } from '@/content/site';
 import { InventoryShelf, type Project } from './InventoryShelf';
 import { WorkshopRail } from './WorkshopRail';
-import { GameIntro } from './GameIntro';
 import { WorkshopWorld } from './WorkshopWorld';
 import { playWorkshopSound, setWorkshopSoundEnabled, type WorkshopSound } from './workshopSound';
 import './starlight.css';
@@ -59,7 +58,7 @@ export function StarlightWorkshop() {
         <span className="frame-stud frame-stud--nw" aria-hidden="true" /><span className="frame-stud frame-stud--ne" aria-hidden="true" />
         <header className="starlight-topbar">
           <Link className="starlight-brand-mark" href="/" aria-label="Urvi Vasishtha home"><BrandMark /></Link>
-          <div className="starlight-brand-copy"><span>STARLIGHT WORKSHOP · PLAYER ONE</span><h1>Hi, it&apos;s <em>Urvi.</em></h1></div>
+          <div className="starlight-brand-copy"><span>HI, I&apos;M URVI · PLAYER ONE</span><h1>Starlight <em>Workshop</em></h1></div>
           <div className="starlight-links" aria-label="Professional links">
             <a href={siteLinks.github} target="_blank" rel="noreferrer">GitHub <b aria-hidden="true">↗</b></a>
             <a href={siteLinks.linkedIn} target="_blank" rel="noreferrer">LinkedIn <b aria-hidden="true">↗</b></a>
@@ -98,11 +97,15 @@ export function StarlightWorkshop() {
         </main>
         <footer className="starlight-bottom">
           <span className="starlight-status"><i aria-hidden="true" /> URVI VASISHTHA <b>·</b> DATA SCIENCE · UC SAN DIEGO</span>
+          <div className="starlight-mobile-links" aria-label="Professional links">
+            <a href={siteLinks.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href={siteLinks.linkedIn} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href={siteLinks.resume}>Résumé ↗</a>
+          </div>
           <span className="starlight-email"><a href={siteLinks.email}>EMAIL URVI ↗</a></span>
         </footer>
         <span className="frame-stud frame-stud--sw" aria-hidden="true" /><span className="frame-stud frame-stud--se" aria-hidden="true" />
       </div></div>
     </div>
-    <GameIntro />
   </div>;
 }
