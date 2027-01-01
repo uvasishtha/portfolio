@@ -1,16 +1,16 @@
-/* Midnight plum, aged brass, and teal enamel. Shared across every cabinet. */
+/* Forest enamel, honey parchment, and a walnut cabinet. */
 :root {
-  --cabinet: #48334e;
-  --cabinet-edge: #302439;
+  --cabinet: #65432d;
+  --cabinet-edge: #3d291f;
   --brass: #e3b66e;
-  --paper-light: #fff4df;
-  --paper-base: #f5e2c1;
+  --paper-light: #fff3da;
+  --paper-base: #f0dfb9;
   --line-ink: #c8a77c;
   --ink-deep: #372d3a;
   --accent-rose: #a94267;
   --enamel: #347d80;
-  --shell-ink: #302439;
-  --shell-light: #80627d;
+  --shell-ink: #3d291f;
+  --shell-light: #a2764c;
 }
 body {
   background-color: #d9c7ae;
@@ -20,31 +20,31 @@ body {
   background-color: var(--cabinet);
   background-image: repeating-linear-gradient(0deg, transparent 0 8px, #e5ba9020 9px, transparent 10px 22px),
     repeating-linear-gradient(90deg, transparent 0 93px, #251c3228 94px 96px, transparent 97px 188px),
-    linear-gradient(115deg, #76566e, #48334e 48%, #62445c);
-  box-shadow: inset 3px 3px #a37a89, inset -3px -3px #302439;
+    linear-gradient(115deg, #906039, #65432d 48%, #815638);
+  box-shadow: inset 3px 3px #c2915e, inset -3px -3px #3d291f;
   filter: drop-shadow(0 9px 12px #39283b46);
 }
 .site-page .portfolio-frame .frame-bevel {
-  background: #a77b61;
-  box-shadow: inset 3px 3px #edc38a, inset -3px -3px #674653;
+  background: #ad7949;
+  box-shadow: inset 3px 3px #f1c88e, inset -3px -3px #70452d;
 }
 .site-page .portfolio-frame .frame-interior {
-  border-color: #624554;
+  border-color: #775135;
   background-color: var(--paper-light);
   box-shadow: inset 2px 2px #fffbed, inset -2px -2px #caa97c;
 }
 .site-page .portfolio-frame .frame-interior::before { border-color: #bd956e45; }
 .site-page .portfolio-frame .site-header,
 .site-page .portfolio-frame .starlight-topbar {
-  background: #47334e;
+  background: #304f42;
   background-image: repeating-linear-gradient(90deg, transparent 0 23px, #ead4b309 23px 24px);
   border-bottom: 3px solid #d7a964;
-  box-shadow: inset 0 2px #765670;
+  box-shadow: inset 0 2px #557460;
 }
 .site-page .portfolio-frame .brand-name,
 .site-page .portfolio-frame .starlight-brand-copy h1 { color: #fff1d5; }
 .site-page .portfolio-frame .brand-copy small,
-.site-page .portfolio-frame .starlight-brand-copy > span { color: #e7c495; }
+.site-page .portfolio-frame .starlight-brand-copy > span { color: #e8d3a2; }
 .site-page .portfolio-frame .starlight-brand-copy h1 em { color: #f69ab2; }
 .site-page .portfolio-frame .header-actions,
 .site-page .portfolio-frame .starlight-links a { color: #f7dfb8; }
@@ -54,17 +54,17 @@ body {
   background: #654b63; border-color: #b68d73; color: #fff2d5;
 }
 .site-page .portfolio-frame .nav-link {
-  background: #60465d; border-color: #86657a; box-shadow: inset 1px 1px #967389;
+  background: #42634f; border-color: #709076; box-shadow: inset 1px 1px #799578;
 }
 .site-page .portfolio-frame .nav-link > span { color: #fff0d1; }
 .site-page .portfolio-frame .nav-link.is-current,
 .site-page .portfolio-frame .nav-link:hover,
 .site-page .portfolio-frame .nav-link:focus-visible {
-  background: #73546a; box-shadow: inset 0 -3px #e6bb75;
+  background: #53745c; box-shadow: inset 0 -3px #e6bb75;
 }
 .site-page .portfolio-frame .site-footer,
 .site-page .portfolio-frame .starlight-bottom {
-  background: #47334e; color: #f3d9b0; border-top: 3px solid #d7a964;
+  background: #304f42; color: #f3d9b0; border-top: 3px solid #d7a964;
 }
 .site-page .portfolio-frame .footer-brand,
 .site-page .portfolio-frame .site-footer a,
@@ -72,7 +72,7 @@ body {
 .site-page .portfolio-frame .starlight-status { color: #fff0d1; }
 .site-page .portfolio-frame .starlight-light {
   background: #f3d59c; color: #463244; border-color: #a87d55;
-  box-shadow: inset 2px 2px #fff0c9, 0 3px #89644d;
+  box-shadow: inset 2px 2px #fff0c9, 0 3px #805b37;
 }
 .site-page .portfolio-frame .inner-page {
   background-color: var(--paper-light);
@@ -93,8 +93,8 @@ body {
 .site-page .portfolio-frame .inventory-tile--blue { --tile: #83bed2; --light: #c4e4eb; --shade: #518ca3; }
 .site-page .portfolio-frame .inventory-tile--lavender { --tile: #b7a0d4; --light: #dfcff1; --shade: #8766aa; }
 .site-page .portfolio-frame .inventory-tile--cream { --tile: #d5aa76; --light: #f4d4a2; --shade: #a37b54; }
-.site-page .portfolio-frame .rail-panel { background: #f5e2c1; border-color: #86634f; }
-.site-page .portfolio-frame .inline-room { background: #48334e; border-color: #72516a; }
+.site-page .portfolio-frame .rail-panel { background: #f0dfb9; border-color: #86634f; }
+.site-page .portfolio-frame .inline-room { background: #65432d; border-color: #72516a; }
 .site-page .portfolio-frame .quest-slide--pink { background: #eeb1c1; }
 .site-page .portfolio-frame .quest-slide--gold { background: #efcd85; }
 /* Short feedback keeps navigation responsive, including keyboard focus. */
@@ -146,18 +146,18 @@ button.inventory-player-badge { cursor: pointer; text-align: left; }
 button.inventory-player-badge:hover { background: #ffecc6; }
 .player-card-dialog {
   width: min(460px, calc(100% - 30px)); max-height: calc(100% - 32px);
-  padding: 7px; border: 2px solid #9b7457; background: #48334e;
-  color: #392e37; box-shadow: 4px 5px #302439, 0 14px 40px #2e203e55;
+  padding: 7px; border: 2px solid #9b7457; background: #65432d;
+  color: #392e37; box-shadow: 4px 5px #3d291f, 0 14px 40px #2e203e55;
 }
-.player-card-dialog::backdrop { background: #30243999; }
+.player-card-dialog::backdrop { background: #3d291f99; }
 .player-card-dialog__inner { border: 2px solid #ae885d; background: #fff0d2; }
 .player-card-dialog__bar {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 5px 9px; background: #60465d; color: #ffe5b5;
+  padding: 5px 9px; background: #42634f; color: #f4dfac;
   font: 400 14px 'VT323', monospace; letter-spacing: 1px;
 }
 .player-card-dialog__bar button {
-  cursor: pointer; border: 1px solid #cda875; background: #48334e; color: #ffe5b5;
+  cursor: pointer; border: 1px solid #cda875; background: #65432d; color: #f4dfac;
   width: 27px; height: 25px; line-height: 1;
 }
 .player-card-dialog__identity { display: flex; gap: 15px; align-items: center; padding: 19px 16px; }
@@ -183,3 +183,65 @@ button.inventory-player-badge:hover { background: #ffecc6; }
   .build-card__art, .inventory-player-badge svg { transition: transform .16s ease; }
 }
 @keyframes item-inspect { 50% { transform: translateY(-3px) rotate(-3deg); } }
+
+/* Layered walnut rails and inset brass fittings, shared on every route. */
+.site-page .portfolio-frame {
+  padding: 15px;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, #f6c58a19 4px, transparent 5px 11px),
+    repeating-linear-gradient(90deg, transparent 0 119px, #39241630 120px 122px, transparent 123px 241px),
+    linear-gradient(110deg, #98643c, #68452e 38%, #835735 73%, #a36c42);
+  box-shadow: inset 3px 3px #d5a16c, inset -4px -4px #4c3021,
+    inset 6px 6px #795033, inset -7px -7px #593922;
+}
+.site-page .portfolio-frame .frame-bevel {
+  padding: 8px;
+  background: #aa7647;
+  background-image: repeating-linear-gradient(0deg, #e8b57d22 0 1px, transparent 1px 5px);
+  box-shadow: inset 3px 3px #eac38a, inset -3px -3px #68442b;
+}
+.site-page .portfolio-frame .frame-interior {
+  min-height: calc(100svh - 74px);
+  border-color: #735031;
+  box-shadow: inset 2px 2px #fff7df, inset -2px -2px #c7a474;
+}
+.site-page .portfolio-frame .frame-fitting { width: 26px; height: 26px; }
+@media (min-width: 901px) and (min-height: 700px) {
+  .starlight-page .portfolio-frame .frame-interior { min-height: 0; }
+}
+@media (max-width: 720px) {
+  .site-page .portfolio-frame { padding: 7px; }
+  .site-page .portfolio-frame .frame-bevel { padding: 4px; }
+  .site-page .portfolio-frame .frame-interior { min-height: calc(100svh - 38px); }
+  .site-page .portfolio-frame .frame-fitting { width: 15px; height: 15px; }
+}
+/* A rolled parchment catalogue with compact, individually linked entries. */
+.site-page .portfolio-frame .build-rail {
+  position: relative; min-height: 0; padding: 15px 11px 14px;
+  border: 0; background: #f0dfb9;
+  background-image: repeating-linear-gradient(0deg, transparent 0 21px, #a37e4d12 22px 23px);
+  box-shadow: inset 3px 0 #d2b47e, inset -3px 0 #d2b47e, 2px 3px #a5855e55;
+}
+.build-rail::before, .build-rail .scroll-end {
+  position: absolute; left: -4px; right: -4px; height: 9px;
+  background: #d5b47e;
+  background-image: repeating-linear-gradient(90deg, #a67c4d 0 3px, #dbbd88 3px 6px, #f9e2b2 6px 10px);
+  border: 1px solid #967347; box-shadow: inset 0 2px #f7e0af, inset 0 -2px #b59460;
+}
+.build-rail::before { content: ''; top: 0; }
+.build-rail .scroll-end { bottom: 0; }
+.scroll-end span { display: none; }
+.build-rail .rail-heading { border-bottom-color: #bfa16b; }
+.build-rail .rail-heading h2 { color: #364f3d; }
+.build-rail .rail-count { color: #4c684d; }
+.build-rail .rail-hint { color: #705d40; }
+.build-rail .build-rail__scroll { gap: 0; padding: 0 3px 0 0; }
+.build-rail .build-card {
+  background: transparent; border: 0; border-bottom: 1px dashed #bda171;
+  box-shadow: none; padding: 7px 2px; border-radius: 0;
+}
+.build-rail .build-card:hover, .build-rail .build-card:focus-within { background: #e4ce9e; }
+.build-rail .build-card__art { background: #f7e8c4; border-color: #a3875e; }
+.site-page .portfolio-frame .inventory-shelf { background-color: #f4e6c8; }
+.site-page .portfolio-frame .rail-panel.quest-carousel { background: #e7dfbc; border-color: #7e6847; }
+.site-page .portfolio-frame .inline-room { background: #344f43; border-color: #61755a; }

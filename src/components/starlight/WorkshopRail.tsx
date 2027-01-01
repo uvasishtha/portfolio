@@ -58,8 +58,8 @@ export function WorkshopRail({ onPreview, completed, complete }: {
     </section>
 
     <section className="rail-panel build-rail" aria-labelledby="builds-title">
-      <header className="rail-heading"><div><span>PROJECT SHELF</span><h2 id="builds-title">Live builds</h2></div><b className="rail-count">{projects.length}</b></header>
-      <p className="rail-hint">Hover a build to inspect its pixel card.</p>
+      <header className="rail-heading"><div><span>PROJECT SCROLL</span><h2 id="builds-title">Live builds</h2></div><b className="rail-count">{projects.length}</b></header>
+      <p className="rail-hint">Explore the workshop catalogue.</p>
       <div className="build-rail__scroll" onMouseLeave={() => onPreview(null)}>
         {projects.map(project => <article key={project.name} className={'build-card build-card--' + project.accent}
           onMouseEnter={() => onPreview(project)} onFocus={() => onPreview(project)}
@@ -73,6 +73,7 @@ export function WorkshopRail({ onPreview, completed, complete }: {
           </div>
         </article>)}
       </div>
+      <div className="scroll-end" aria-hidden="true"><span>✦</span></div>
     </section>
   </aside>;
 }
