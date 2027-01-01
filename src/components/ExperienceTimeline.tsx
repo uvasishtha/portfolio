@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { education, experienceSections } from '@/content/site';
+import { PageIndex } from '@/components/PageIndex';
 import { ScrollReveal } from '@/components/ScrollReveal';
 
 const sectionNotes: Record<(typeof experienceSections)[number]['id'], string> = {
@@ -9,13 +10,11 @@ const sectionNotes: Record<(typeof experienceSections)[number]['id'], string> = 
   'research-recognition': 'Programs, milestones, and work outside the job title.'
 };
 
+const sections = [...experienceSections.map(section => ({ id: section.id, label: section.title })), { id: 'education', label: 'Education' }];
+
 export function ExperienceTimeline() {
   return <>
-    <nav className="experience-index" aria-label="Jump to an experience category">
-      {experienceSections.map((section, index) => <a href={`#${section.id}`} key={section.id}>
-        <span>{String(index + 1).padStart(2, '0')}</span>{section.title}<i aria-hidden="true">↓</i>
-      </a>)}
-    </nav>
+    <PageIndex items={sections} label="Jump to an experience category" />
 
     <div className="experience-chapters">
       {experienceSections.map((section, sectionIndex) => {
@@ -61,7 +60,7 @@ export function ExperienceTimeline() {
       })}
     </div>
 
-    <section className="experience-education" aria-labelledby="education-title">
+    <section id="education" className="experience-education" aria-labelledby="education-title">
       <header><span className="experience-chapter__number">ROOTS</span><h2 id="education-title">Education</h2></header>
       <div>{education.map((item) => <article key={item.school}><section><h3>{item.school}</h3><strong>{item.degree}</strong><p>{item.detail}</p></section></article>)}</div>
     </section>

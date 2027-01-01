@@ -16,7 +16,7 @@ export const buildIcons: Record<string, InventoryIcon> = {
 export function InventoryShelf({ preview, onVisit }: { preview: Project | null; onVisit: (href: string) => void }) {
   const [selected, setSelected] = useState<string | null>(null);
   const active = navigation.find(item => item.label === selected);
-  return <section className="game-inventory inventory-shelf" aria-labelledby="inventory-heading">
+  return <section id="inventory" className="game-inventory inventory-shelf" aria-labelledby="inventory-heading">
     <header className="inventory-shelf__header">
       <div><span>STARLIGHT WORKSHOP · COLLECTION</span><h2 id="inventory-heading">Inventory</h2></div>
       <div className="inventory-player-badge"><PlayerPortrait /><span><b>URVI V.</b><small>PLAYER 01</small></span></div>

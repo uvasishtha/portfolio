@@ -22,7 +22,12 @@ export function StarlightWorkshop() {
   const [visited, setVisited] = useState<string[]>([]);
 
   useEffect(() => {
+    const syncPanel = () => {
+      const hash = window.location.hash.slice(1);
+      if (hash === 'room' || hash === 'quests' || hash === 'builds') setPanel(hash);
+    };
     const restore = requestAnimationFrame(() => {
+      syncPanel();
       try {
         const saved: unknown = JSON.parse(localStorage.getItem('starlight-routes') ?? '[]');
         if (Array.isArray(saved)) setVisited(saved.filter((value): value is string => typeof value === 'string'));
@@ -33,7 +38,8 @@ export function StarlightWorkshop() {
       if (['select', 'open', 'collect', 'complete', 'switch'].includes(detail)) playWorkshopSound(detail);
     };
     window.addEventListener('workshop-sound', onSound);
-    return () => { cancelAnimationFrame(restore); window.removeEventListener('workshop-sound', onSound); setWorkshopSoundEnabled(false); };
+    window.addEventListener('hashchange', syncPanel);
+    return () => { cancelAnimationFrame(restore); window.removeEventListener('workshop-sound', onSound); window.removeEventListener('hashchange', syncPanel); setWorkshopSoundEnabled(false); };
   }, []);
 
   const complete = (id: string) => {
@@ -70,13 +76,15 @@ export function StarlightWorkshop() {
         <main className="starlight-layout inventory-layout" data-panel={panel}>
           <div className="workshop-main">
             <InventoryShelf preview={preview} onVisit={visit} />
-            <nav className="workshop-panel-tabs" aria-label="Workshop panels">
-              {(['room', 'quests', 'builds'] as const).map(item => <button key={item} type="button"
-                aria-pressed={panel === item} onClick={() => { setPanel(item); setPreview(null); }}>
-                {item === 'room' ? 'Room' : item === 'quests' ? 'Quests' : 'Builds'}
-              </button>)}
+            <nav className="experience-index workshop-panel-tabs" aria-label="Jump to a workshop section">
+              <a href="#inventory"><span>01</span>Inventory<i aria-hidden="true">↓</i></a>
+              {(['room', 'quests', 'builds'] as const).map(item => <a key={item} href={'#' + item} aria-current={panel === item ? 'location' : undefined}
+                onClick={() => { setPanel(item); setPreview(null); requestAnimationFrame(() => document.getElementById(item)?.scrollIntoView({ block: 'nearest' })); }}>
+                <span>{item === 'room' ? '02' : item === 'quests' ? '03' : '04'}</span>
+                {item === 'room' ? 'Room' : item === 'quests' ? 'Quests' : 'Builds'}<i aria-hidden="true">↓</i>
+              </a>)}
             </nav>
-            <section className="room-bezel inline-room" aria-labelledby="room-title">
+            <section id="room" className="room-bezel inline-room" aria-labelledby="room-title">
               <div className="room-bezel__top"><span><i /> STARLIGHT ROOM</span><span>PLAYABLE · 01</span></div>
               <div className="inline-room__heading"><h2 id="room-title">Workshop world</h2>
                 <div><button type="button" onClick={toggleNight}>{night ? 'Day' : 'Night'}</button>

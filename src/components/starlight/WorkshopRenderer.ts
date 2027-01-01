@@ -57,6 +57,7 @@ export class WorkshopRenderer {
   private destinationShard: number | null = null;
   private currentProp: string | null = null;
   private night = false;
+  private lanternEnabled = true;
   private move: MoveDirection = 'down';
   private x = 390;
   private y = 354;
@@ -141,6 +142,7 @@ export class WorkshopRenderer {
   }
 
   setNight(night: boolean) { this.night = night; this.draw(); }
+  setLantern(enabled: boolean) { this.lanternEnabled = enabled; this.draw(); }
   setMovement(direction: MoveDirection, pressed: boolean) {
     if (pressed) { this.keys.add(direction); this.destination = null; this.destinationShard = null; this.destinationProp = null; }
     else this.keys.delete(direction);
@@ -177,7 +179,7 @@ export class WorkshopRenderer {
   private onPointerDown = (event: PointerEvent) => {
     this.canvas.focus();
     const point = this.localPoint(event);
-    const shard = shards.findIndex((item, index) => !this.foundShards.has(index) && Math.hypot(item.x - point.x, item.y - point.y) < 20);
+    const shard = shards.findIndex((item, index) => !this.foundShards.has(index) && Math.hypot(item.x - point.x, item.y - point.y) < 29);
     if (shard >= 0) {
       this.destination = { x: shards[shard].x, y: shards[shard].y };
       this.destinationProp = null;
@@ -491,15 +493,26 @@ export class WorkshopRenderer {
   private drawShards(ctx: CanvasRenderingContext2D) {
     shards.forEach((shard, index) => {
       if (this.foundShards.has(index)) return;
-      const bob = this.reduce ? 0 : Math.sin(this.time * 2.2 + index * 1.4) * 3;
+      const bob = this.reduce ? 0 : Math.round(Math.sin(this.time * 2.2 + index * 1.4) * 3);
       const x = Math.round(shard.x), y = Math.round(shard.y + bob);
-      ctx.fillStyle = 'rgba(56,42,46,.16)'; ctx.fillRect(x - 7, y + 11, 14, 3);
-      ctx.globalAlpha = .3 + (Math.sin(this.time * 2.6 + index) + 1) * .14;
-      ctx.fillStyle = shard.color; ctx.fillRect(x - 9, y - 1, 18, 2); ctx.fillRect(x - 1, y - 9, 2, 18);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = colors.cream; ctx.fillRect(x - 4, y - 5, 8, 10);
-      ctx.fillStyle = shard.color; ctx.fillRect(x - 3, y - 4, 6, 8); ctx.fillRect(x - 5, y - 2, 10, 4);
-      ctx.fillStyle = colors.cream; ctx.fillRect(x - 1, y - 3, 2, 2);
+      // A bright, outlined crystal above a visible floor marker.
+      ctx.save();
+      const glow = ctx.createRadialGradient(x, y, 3, x, y, 29);
+      glow.addColorStop(0, 'rgba(255,244,169,.65)');
+      glow.addColorStop(1, 'rgba(255,228,125,0)');
+      ctx.fillStyle = glow; ctx.fillRect(x - 29, y - 29, 58, 58);
+      ctx.fillStyle = '#795645'; ctx.fillRect(x - 15, y + 16, 30, 3);
+      ctx.fillStyle = '#ffe59a'; ctx.fillRect(x - 12, y + 15, 24, 2);
+      const widths = [4, 8, 12, 16, 20, 24, 24, 20, 16, 12, 8, 4];
+      widths.forEach((width, row) => {
+        ctx.fillStyle = '#634352'; ctx.fillRect(x - width / 2, y - 13 + row * 2, width, 2);
+        if (width > 4) {
+          ctx.fillStyle = shard.color; ctx.fillRect(x - width / 2 + 2, y - 13 + row * 2, width - 4, 2);
+          ctx.fillStyle = '#fff1bf'; ctx.fillRect(x - width / 2 + 2, y - 13 + row * 2, Math.max(1, Math.floor((width - 4) / 3)), 2);
+        }
+      });
+      ctx.fillStyle = '#fff4dd'; ctx.fillRect(x - 17, y - 8, 3, 2); ctx.fillRect(x + 15, y + 3, 3, 2);
+      ctx.restore();
     });
   }
 
@@ -557,6 +570,13 @@ export class WorkshopRenderer {
     ctx.globalAlpha = 1;
     this.drawFurniture(ctx);
     this.drawShards(ctx);
+    if (this.foundShards.size === shards.length && this.lanternEnabled) {
+      // The completed collection lights the room.
+      const lantern = ctx.createRadialGradient(380, 180, 10, 380, 180, 360);
+      lantern.addColorStop(0, 'rgba(255,222,119,.32)');
+      lantern.addColorStop(1, 'rgba(255,222,119,0)');
+      ctx.fillStyle = lantern; ctx.fillRect(0, 0, WIDTH, HEIGHT);
+    }
     // Local cursor lantern; it softly pools light over the room and fades into night.
     const lightPoint = this.pointer ?? { x: this.x - 15, y: this.y - 28 };
     const light = ctx.createRadialGradient(lightPoint.x, lightPoint.y, 2, lightPoint.x, lightPoint.y, 170);

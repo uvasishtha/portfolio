@@ -27,7 +27,7 @@ export function WorkshopRail({ onPreview, completed, complete }: {
   };
   const finish = (id: string) => { complete(id); playWorkshopSound('complete'); };
   return <aside className="workshop-rail" aria-label="Quests and builds">
-    <section className="rail-panel quest-carousel" aria-labelledby="quests-title">
+    <section id="quests" className="rail-panel quest-carousel" aria-labelledby="quests-title">
       <header className="rail-heading"><div><span>EXPLORER JOURNAL</span><h2 id="quests-title">Side quests</h2></div>
         <b className="quest-progress">{completed.length} / 2</b></header>
       <div className="quest-carousel__track" ref={carousel} onScroll={() => {
@@ -57,7 +57,7 @@ export function WorkshopRail({ onPreview, completed, complete }: {
       </div>
     </section>
 
-    <section className="rail-panel build-rail" aria-labelledby="builds-title">
+    <section id="builds" className="rail-panel build-rail" aria-labelledby="builds-title">
       <header className="rail-heading"><div><span>PROJECT SHELF</span><h2 id="builds-title">Live builds</h2></div><b className="rail-count">{projects.length}</b></header>
       <p className="rail-hint">Hover a build to inspect its pixel card.</p>
       <div className="build-rail__scroll" onMouseLeave={() => onPreview(null)}>

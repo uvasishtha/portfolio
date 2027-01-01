@@ -157,3 +157,8 @@ export const designWork = [
     href: 'https://advoc8-five.vercel.app', repo: 'https://github.com/uvasishtha/advoc8', accent: 'blue', preview: 'advoc8'
   }
 ] as const;
+
+
+export function projectId(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}

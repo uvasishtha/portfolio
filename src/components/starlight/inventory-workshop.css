@@ -227,3 +227,21 @@
   .inline-room .world-viewport { aspect-ratio: 16 / 7; }
   .starlight-bottom { min-height: 30px; }
 }
+.workshop-panel-tabs.experience-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: static; margin: 0; padding: 4px; }
+.workshop-panel-tabs a { padding: 5px 7px; font-size: 13px; }
+.workshop-panel-tabs a[aria-current=location] { background: #fff1c7; }
+@media(min-width: 901px) and (min-height: 700px) {
+  .workshop-main { grid-template-rows: auto auto minmax(0, 1fr); }
+}
+.lantern-reward { position: relative; display: flex; align-items: center; gap: 7px; padding: 7px; background: #f5d789; border: 2px solid #9a693d; overflow: hidden; }
+.lantern-celebration { flex: 1; color: #563a2e; font: 400 15px 'VT323', monospace; }
+.lantern-celebration b, .lantern-celebration span { display: block; }
+.lantern-sparks { position: absolute; inset: 0; pointer-events: none; }
+.lantern-sparks i { position: absolute; left: calc(var(--spark) * 8%); bottom: 0; width: 5px; height: 5px; background: #fff3c4; animation: lantern-spark .9s calc(var(--spark) * 35ms) ease-out both; }
+@keyframes lantern-spark { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-48px); } }
+@media(prefers-reduced-motion: reduce) { .lantern-sparks { display: none; } }
+.world-celebration { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.world-celebration i { position: absolute; left: var(--x); top: -10px; width: 5px; height: 5px; background: var(--spark-color);
+  box-shadow: 0 0 0 2px #fff0b866; animation: shard-confetti 1.4s var(--delay) steps(12, end) both; }
+@keyframes shard-confetti { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(260px); opacity: 0; } }
+@media(prefers-reduced-motion: reduce) { .world-celebration { display: none; } }

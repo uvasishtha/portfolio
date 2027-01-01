@@ -170,3 +170,28 @@ body{background-color:#eadcc6;background-image:radial-gradient(ellipse at 50% 7%
 .project-art__icon { position: absolute; left: 50%; top: 41%; transform: translate(-50%, -50%); width: 38%; }
 .project-art__icon svg { display: block; width: 100%; height: auto; }
 .project-entry:hover .project-art__scene svg { transform: none; }
+
+/* Section navigation and the workshop passport */
+.page-index { margin-bottom: 24px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.page-index a[aria-current=location], .workshop-panel-tabs a[aria-current=location] { background: #fff7e4; color: #86465a; }
+[id] { scroll-margin-top: 110px; }
+.workshop-passport { margin: 18px auto; width: min(1100px, calc(100% - 48px)); padding: 12px 15px; background: #f1e0bd; border: 2px solid #a78259; }
+.passport-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.passport-heading > div { margin-right: auto; }
+.passport-heading span { font: 400 13px 'VT323', monospace; color: #795438; letter-spacing: 1px; }
+.passport-heading h2 { margin: 0; font: 600 23px 'Pixelify Sans', sans-serif; }
+.passport-heading button, .lantern-reward button { cursor: pointer; border: 1px solid #896349; padding: 6px 9px; background: #ffe6a1; color: #49352b; font: 400 16px 'VT323', monospace; box-shadow: 1px 2px #b68a5b; }
+.passport-heading button:disabled { opacity: .7; cursor: default; }
+.passport-stamps { display: grid; grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 7px; margin-top: 10px; }
+.passport-stamps a { display: grid; justify-items: center; padding: 8px; background: #e7d3af; border: 1px dashed #aa8762; color: #654531; font: 600 15px 'Pixelify Sans', sans-serif; }
+.passport-stamps a.is-stamped { background: #fff2d5; border: 2px solid #b27761; }
+.passport-stamps small { font: 400 13px 'VT323', monospace; }
+@media(max-width: 600px) {
+  .page-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workshop-passport { width: calc(100% - 24px); }
+}
+.workbench-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0 0 12px; color: #654531; }
+.workbench-filter > span, .workbench-filter small { font: 400 15px 'VT323', monospace; }
+.workbench-filter button { padding: 5px 10px; background: #f3e4c4; border: 1px solid #a78259; color: #654531; cursor: pointer; font: 600 14px 'Nunito', sans-serif; }
+.workbench-filter button[aria-pressed=true] { background: #b6d49c; border-color: #577c48; box-shadow: 2px 2px #a3ad79; }
+.workbench-filter small { margin-left: auto; }
