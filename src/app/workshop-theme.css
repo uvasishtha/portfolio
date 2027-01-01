@@ -430,12 +430,12 @@ button.inventory-player-badge:hover { background: #ffecc6; }
   background-color: #825637;
   box-shadow: inset 3px 3px #694329, inset -2px -2px #ba8853;
 }
-.site-page .portfolio-frame .inventory-tile--pink { --tile: #efaaae; --light: #ffe0d3; --shade: #c17a79; }
-.site-page .portfolio-frame .inventory-tile--yellow { --tile: #f0c767; --light: #ffe8a5; --shade: #bf9644; }
-.site-page .portfolio-frame .inventory-tile--green { --tile: #9ec79d; --light: #d4e7b8; --shade: #6f9c75; }
-.site-page .portfolio-frame .inventory-tile--blue { --tile: #91c7dc; --light: #c9e5ea; --shade: #659ab1; }
-.site-page .portfolio-frame .inventory-tile--lavender { --tile: #e9a685; --light: #ffdab5; --shade: #ba795e; }
-.site-page .portfolio-frame .inventory-tile--cream { --tile: #e0b581; --light: #f8d7a2; --shade: #ad8254; }
+.site-page .portfolio-frame .inventory-tile--pink { --tile: #efa0b3; --light: #ffdae1; --shade: #c4778e; }
+.site-page .portfolio-frame .inventory-tile--yellow { --tile: #f1c166; --light: #ffe5a0; --shade: #c1933e; }
+.site-page .portfolio-frame .inventory-tile--green { --tile: #94c99a; --light: #cde8b5; --shade: #659a70; }
+.site-page .portfolio-frame .inventory-tile--blue { --tile: #82bfdc; --light: #c2e4ee; --shade: #5894b0; }
+.site-page .portfolio-frame .inventory-tile--lavender { --tile: #efa184; --light: #ffd7b0; --shade: #bd7057; }
+.site-page .portfolio-frame .inventory-tile--cream { --tile: #e3b578; --light: #f9d59c; --shade: #ab7e49; }
 .site-page .portfolio-frame .inventory-tile {
   background-image: repeating-linear-gradient(0deg, transparent 0 11px, #6843240b 12px 13px);
 }
