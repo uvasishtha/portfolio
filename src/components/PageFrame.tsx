@@ -2,15 +2,13 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { CursorField } from '@/components/CursorField';
-import { FrameCourier } from '@/components/FrameCourier';
+import { PortfolioFrame } from '@/components/PortfolioFrame';
 
 export function PageFrame({ children, accent = 'pink' }: { children: ReactNode; accent?: string }) {
   return <div className={`site-page page-accent--${accent}`}>
     <CursorField />
-    <div className="game-frame"><FrameCourier /><div className="frame-bevel"><div className="frame-interior">
-      <span className="frame-stud frame-stud--nw" aria-hidden="true" /><span className="frame-stud frame-stud--ne" aria-hidden="true" />
+    <PortfolioFrame>
       <SiteHeader /><div className="page-enter">{children}</div><SiteFooter />
-      <span className="frame-stud frame-stud--sw" aria-hidden="true" /><span className="frame-stud frame-stud--se" aria-hidden="true" />
-    </div></div></div>
+    </PortfolioFrame>
   </div>;
 }

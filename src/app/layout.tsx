@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './portfolio-finish.css';
 
 export const metadata: Metadata = {
   title: 'Starlight Workshop — Urvi Vasishtha',

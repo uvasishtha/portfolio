@@ -1,0 +1,174 @@
+/* Shared walnut cabinet, brass fittings, and a recessed parchment screen. */
+:root {
+  --cabinet: #624433;
+  --cabinet-edge: #402e29;
+  --brass: #d5a368;
+  --paper-light: #fff7e5;
+  --paper-base: #f6e8cd;
+  --line-ink: #c9ae85;
+  --ink-deep: #392e32;
+  --accent-rose: #b54d6b;
+}
+.site-page .portfolio-frame {
+  width: min(1600px, calc(100% - 24px));
+  margin: 12px auto;
+  padding: 9px;
+  min-height: calc(100svh - 24px);
+  background-color: var(--cabinet);
+  background-image: repeating-linear-gradient(0deg, transparent 0 8px, #e8bc8520 9px, transparent 10px 22px),
+    repeating-linear-gradient(90deg, transparent 0 93px, #36261d28 94px 96px, transparent 97px 188px),
+    linear-gradient(115deg, #80563d, #624433 48%, #78513a);
+  filter: drop-shadow(0 9px 10px #50362c32);
+}
+.site-page .portfolio-frame .frame-bevel {
+  min-height: 0;
+  height: auto;
+  padding: 6px;
+  background: #b57c50;
+  box-shadow: inset 3px 3px #edc28b, inset -3px -3px #795039;
+}
+.site-page .portfolio-frame .frame-interior {
+  min-height: calc(100svh - 58px);
+  border: 2px solid #77513b;
+  background: var(--paper-light);
+  box-shadow: inset 2px 2px #fffbee, inset -2px -2px #d5b88d;
+}
+.site-page .portfolio-frame .frame-interior::before {
+  inset: 5px;
+  border-color: #d8bc914d;
+}
+.site-page .portfolio-frame .frame-fitting { width: 20px; height: 20px; }
+.site-page .portfolio-frame .frame-stud { display: none; }
+.site-page .portfolio-frame .frame-bevel::before,
+.site-page .portfolio-frame .frame-bevel::after { display: none; }
+@media (min-width: 901px) and (min-height: 700px) {
+  .site-page .portfolio-frame.starlight-frame { height: calc(100svh - 24px); }
+  .site-page .portfolio-frame.starlight-frame .frame-bevel,
+  .site-page .portfolio-frame.starlight-frame .frame-interior { height: 100%; min-height: 0; }
+}
+.starlight-page.site-page { padding: 0; background: transparent; }
+.site-page:not(.starlight-page) { padding: 0; }
+.site-page .portfolio-frame .site-header {
+  padding: 15px clamp(18px, 3vw, 42px) 10px;
+  gap: 14px;
+  border-bottom: 2px solid var(--line-ink);
+  background: #f5e5c6;
+  background-image: repeating-linear-gradient(90deg, transparent 0 23px, #a8794c0c 23px 24px);
+}
+.site-page .portfolio-frame .starlight-topbar {
+  border-bottom: 2px solid var(--line-ink);
+  background-color: #f5e5c6;
+}
+.site-page .portfolio-frame .inner-page {
+  --page-accent: #a96464;
+  background-color: var(--paper-light);
+  background-image: repeating-linear-gradient(0deg, transparent 0 31px, #a17c4d0a 31px 32px);
+  padding: clamp(26px, 4vw, 60px) 0 clamp(40px, 5vw, 76px);
+}
+.site-page .portfolio-frame .inner-page--about { --page-accent: #b65f77; }
+.site-page .portfolio-frame .inner-page--experience { --page-accent: #ad8434; }
+.site-page .portfolio-frame .inner-page--engineering { --page-accent: #658950; }
+.site-page .portfolio-frame .inner-page--design { --page-accent: #50869a; }
+.site-page .portfolio-frame .inner-page--contact { --page-accent: #8266a5; }
+.site-page .portfolio-frame .content-width { width: min(1120px, calc(100% - clamp(32px, 7vw, 100px))); }
+.site-page .portfolio-frame .page-intro--folio {
+  padding: clamp(18px, 2.8vw, 38px);
+  padding-right: clamp(140px, 20vw, 235px);
+  min-height: 150px;
+  margin-bottom: clamp(28px, 4vw, 52px);
+  background: var(--paper-base);
+  border: 1px solid var(--line-ink);
+  border-left: 5px solid var(--page-accent);
+  box-shadow: inset 2px 2px #fff9eb, 3px 4px #d5bc944f;
+}
+.site-page .portfolio-frame .page-intro--folio::before {
+  top: auto; bottom: 0; left: 0; height: 3px; width: 100%;
+  background: repeating-linear-gradient(90deg, var(--page-accent) 0 4px, transparent 4px 8px);
+  opacity: .55;
+}
+.site-page .portfolio-frame .page-intro--folio h1 {
+  color: var(--ink-deep); font-size: clamp(34px, 4.5vw, 60px); letter-spacing: -.8px;
+}
+.site-page .portfolio-frame .page-kicker { color: var(--page-accent); letter-spacing: 1px; }
+.site-page .portfolio-frame .page-intro--folio > p { color: #625348; line-height: 1.65; max-width: 650px; }
+.site-page .portfolio-frame .page-illustration {
+  right: clamp(14px, 2.5vw, 34px); width: clamp(98px, 13vw, 170px);
+  border: 2px solid var(--cabinet); box-shadow: 3px 3px #b99b72;
+}
+.site-page .portfolio-frame .site-footer,
+.site-page .portfolio-frame .starlight-bottom {
+  border-top: 2px solid var(--line-ink);
+  background: #f3e3c4;
+  color: #655142;
+}
+.site-page .portfolio-frame .site-footer { padding: 14px clamp(18px, 3vw, 42px); }
+.site-page .portfolio-frame .nav-link {
+  border: 1px solid #bda17b;
+  box-shadow: inset 1px 1px #fff8e5, 1px 2px #b59a7640;
+}
+.site-page .portfolio-frame .nav-link.is-current {
+  box-shadow: inset 0 -3px var(--nav-color), inset 1px 1px #fff8e5;
+}
+.site-page .portfolio-frame .profile-story__lead,
+.site-page .portfolio-frame .profile-story__chapter,
+.site-page .portfolio-frame .case-study,
+.site-page .portfolio-frame .project-entry {
+  border-color: var(--line-ink);
+  box-shadow: inset 2px 2px #fff9e8, 3px 4px #b49a7133;
+}
+.site-page .portfolio-frame .profile-story__lead h2,
+.site-page .portfolio-frame .profile-story__chapter h2,
+.site-page .portfolio-frame .case-study-copy h2,
+.site-page .portfolio-frame .project-body h2 { color: var(--ink-deep); }
+.site-page .portfolio-frame .profile-story p,
+.site-page .portfolio-frame .case-study-copy > p:not(.case-study-type),
+.site-page .portfolio-frame .project-body p { line-height: 1.7; }
+.site-page .portfolio-frame .text-link,
+.site-page .portfolio-frame .project-links a { text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  .site-page .portfolio-frame { width: calc(100% - 12px); margin: 6px auto; padding: 5px; min-height: calc(100svh - 12px); }
+  .site-page .portfolio-frame .frame-bevel { padding: 4px; }
+  .site-page .portfolio-frame .frame-interior { min-height: calc(100svh - 30px); }
+  .site-page .portfolio-frame .frame-fitting { width: 13px; height: 13px; }
+  .site-page .portfolio-frame .site-header { padding: 12px 12px 10px; gap: 8px; }
+  .site-page .portfolio-frame .page-intro--folio { min-height: 105px; padding: 14px 92px 17px 13px; }
+  .site-page .portfolio-frame .page-intro--folio h1 { font-size: clamp(28px, 7vw, 42px); }
+  .site-page .portfolio-frame .page-illustration { right: 9px; width: 72px; }
+}
+
+/* A single compact navigation rail, with the current pocket marked in brass. */
+.site-page .portfolio-frame .site-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 22px;
+  min-height: 75px; padding-block: 10px;
+}
+.brand-copy { display: grid; gap: 2px; }
+.brand-copy small { color: #76583f; font: 400 11px/1 'VT323', monospace; letter-spacing: 1px; }
+.site-page .portfolio-frame .brand-name { color: var(--ink-deep); font: 600 21px/1 'Pixelify Sans', sans-serif; }
+.site-page .portfolio-frame .inventory-nav {
+  position: static; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 4px; padding: 0; background: transparent; border: 0; box-shadow: none;
+}
+.site-page .portfolio-frame .nav-link {
+  flex-direction: row; width: auto; height: 37px; gap: 5px; padding: 4px 8px;
+  background: #fff5df; border: 1px solid #c5aa81; transform: none;
+  box-shadow: inset 1px 1px #fff9e9;
+}
+.site-page .portfolio-frame .nav-link > span { font-size: 15px; color: #4e4036; }
+.site-page .portfolio-frame .nav-link.is-current {
+  background: var(--nav-wash); box-shadow: inset 0 -3px var(--nav-color);
+}
+.site-page .portfolio-frame .nav-link:hover,
+.site-page .portfolio-frame .nav-link:focus-visible { background: var(--nav-wash); }
+.site-page .portfolio-frame .header-actions { font: 400 15px 'VT323', monospace; gap: 10px; }
+.site-page .portfolio-frame .site-footer .footer-brand { font-size: 19px; }
+@media (max-width: 1050px) {
+  .site-page .portfolio-frame .site-header .inventory-nav { order: 3; width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 720px) {
+  .site-page .portfolio-frame .site-header .menu-toggle { display: flex; margin-left: auto; }
+  .site-page .portfolio-frame .site-header .header-actions { display: none; }
+  .site-page .portfolio-frame .site-header .inventory-nav { display: none; }
+  .site-page .portfolio-frame .site-header .inventory-nav.is-open { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .site-page .portfolio-frame .nav-link { min-height: 40px; }
+  .site-page .portfolio-frame .brand-name { font-size: 18px; }
+}

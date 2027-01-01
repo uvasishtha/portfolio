@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { CursorField } from '@/components/CursorField';
-import { FrameCourier } from '@/components/FrameCourier';
+import { PortfolioFrame } from '@/components/PortfolioFrame';
 import { BrandMark } from '@/components/BrandMark';
 import { siteLinks } from '@/content/site';
 import { InventoryShelf, type Project } from './InventoryShelf';
@@ -48,10 +48,7 @@ export function StarlightWorkshop() {
 
   return <div className={'site-page starlight-page' + (night ? ' is-night' : '')}>
     <CursorField />
-    <div className="game-frame starlight-frame">
-      <FrameCourier />
-      <div className="frame-bevel"><div className="frame-interior starlight-screen">
-        <span className="frame-stud frame-stud--nw" aria-hidden="true" /><span className="frame-stud frame-stud--ne" aria-hidden="true" />
+    <PortfolioFrame workshop>
         <header className="starlight-topbar">
           <Link className="starlight-brand-mark" href="/" aria-label="Urvi Vasishtha home"><BrandMark /></Link>
           <div className="starlight-brand-copy"><span>STARLIGHT WORKSHOP · PLAYER ONE</span><h1>Hi, it&apos;s <em>Urvi.</em></h1></div>
@@ -94,9 +91,7 @@ export function StarlightWorkshop() {
           <span className="starlight-status"><i aria-hidden="true" /> URVI VASISHTHA <b>·</b> DATA SCIENCE · UC SAN DIEGO</span>
           <span className="starlight-email"><a href={siteLinks.email}>EMAIL URVI ↗</a></span>
         </footer>
-        <span className="frame-stud frame-stud--sw" aria-hidden="true" /><span className="frame-stud frame-stud--se" aria-hidden="true" />
-      </div></div>
-    </div>
+    </PortfolioFrame>
     <GameIntro />
   </div>;
 }
