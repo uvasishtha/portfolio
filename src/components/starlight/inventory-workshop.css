@@ -227,3 +227,15 @@
   .inline-room .world-viewport { aspect-ratio: 16 / 7; }
   .starlight-bottom { min-height: 30px; }
 }
+
+/* Keep the room controls close to the canvas and leave more space for play. */
+.inline-room { padding: 3px; border-width: 2px; }
+.inline-room .room-bezel__top, .inline-room .room-bezel__bottom {
+  height: 16px; padding-inline: 5px; font-size: 11px;
+}
+.inline-room__heading { padding: 1px 5px 3px; }
+.inline-room__heading h2 { font-size: clamp(19px, 2vw, 27px); }
+.inline-room .starlight-world { border-width: 2px; }
+@media (max-width: 550px) {
+  .inline-room .room-bezel__bottom { display: none; }
+}

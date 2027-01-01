@@ -177,7 +177,7 @@ export class WorkshopRenderer {
   private onPointerDown = (event: PointerEvent) => {
     this.canvas.focus();
     const point = this.localPoint(event);
-    const shard = shards.findIndex((item, index) => !this.foundShards.has(index) && Math.hypot(item.x - point.x, item.y - point.y) < 20);
+    const shard = shards.findIndex((item, index) => !this.foundShards.has(index) && Math.hypot(item.x - point.x, item.y - point.y) < 25);
     if (shard >= 0) {
       this.destination = { x: shards[shard].x, y: shards[shard].y };
       this.destinationProp = null;
@@ -491,15 +491,18 @@ export class WorkshopRenderer {
   private drawShards(ctx: CanvasRenderingContext2D) {
     shards.forEach((shard, index) => {
       if (this.foundShards.has(index)) return;
-      const bob = this.reduce ? 0 : Math.sin(this.time * 2.2 + index * 1.4) * 3;
+      const bob = this.reduce ? 0 : Math.sin(this.time * 1.5 + index * 1.4) * 1.5;
       const x = Math.round(shard.x), y = Math.round(shard.y + bob);
-      ctx.fillStyle = 'rgba(56,42,46,.16)'; ctx.fillRect(x - 7, y + 11, 14, 3);
-      ctx.globalAlpha = .3 + (Math.sin(this.time * 2.6 + index) + 1) * .14;
-      ctx.fillStyle = shard.color; ctx.fillRect(x - 9, y - 1, 18, 2); ctx.fillRect(x - 1, y - 9, 2, 18);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = colors.cream; ctx.fillRect(x - 4, y - 5, 8, 10);
-      ctx.fillStyle = shard.color; ctx.fillRect(x - 3, y - 4, 6, 8); ctx.fillRect(x - 5, y - 2, 10, 4);
-      ctx.fillStyle = colors.cream; ctx.fillRect(x - 1, y - 3, 2, 2);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1.55, 1.55);
+      // A larger, softly colored pixel shape with a quiet ground shadow.
+      ctx.fillStyle = 'rgba(56,42,46,.14)'; ctx.fillRect(-7, 10, 14, 3);
+      ctx.globalAlpha = .76;
+      ctx.fillStyle = '#796b70'; ctx.fillRect(-4, -6, 8, 12); ctx.fillRect(-6, -3, 12, 6);
+      ctx.fillStyle = shard.color; ctx.fillRect(-3, -5, 6, 10); ctx.fillRect(-5, -2, 10, 4);
+      ctx.fillStyle = '#e8d9c7'; ctx.fillRect(-1, -4, 2, 3);
+      ctx.restore();
     });
   }
 
