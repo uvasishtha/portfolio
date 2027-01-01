@@ -1,4 +1,4 @@
-import { projects, projectId } from '@/content/site';
+import { projects } from '@/content/site';
 import { InventoryArt, type InventoryIcon } from '@/components/starlight/InventoryArt';
 
 type Project = typeof projects[number];
@@ -8,7 +8,7 @@ const projectArt: Record<Project['name'], InventoryIcon> = {
 };
 
 export function ProjectEntry({ project }: { project: Project }) {
-  return <article id={projectId(project.name)} className={`project-entry project-entry--${project.accent}`}>
+  return <article className={`project-entry project-entry--${project.accent}`}>
     <div className="project-art" aria-hidden="true">
       <span className="project-art__label">BUILD SHELF · {String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
       <div className="project-art__scene">

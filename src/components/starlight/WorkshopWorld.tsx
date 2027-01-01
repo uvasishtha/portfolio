@@ -13,10 +13,9 @@ const directions: { direction: MoveDirection; label: string; glyph: string }[] =
 export function WorkshopWorld({ night }: { night: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<WorkshopRenderer | null>(null);
-  const [message, setMessage] = useState('Find five glowing shards to craft a star lantern. Click a shard to walk to it.');
+  const [message, setMessage] = useState('Find five glowing star shards. Click a shard to walk to it.');
   const [shardsFound, setShardsFound] = useState(0);
   const [celebrate, setCelebrate] = useState(false);
-  const [lantern, setLantern] = useState(true);
 
   useEffect(() => {
     if (!canvas.current) return;
@@ -49,15 +48,9 @@ export function WorkshopWorld({ night }: { night: boolean }) {
       </div>}
       <div className="world-quest" role="status" aria-live="polite" aria-label={`${shardsFound} of 5 star shards found`}><i aria-hidden="true">✦</i><span>STAR SHARDS</span><b>{String(shardsFound).padStart(2, '0')} / 05</b><span className="world-quest__track" aria-hidden="true"><i style={{ width: `${shardsFound * 20}%` }} /></span></div>
     </div>
-    {shardsFound === 5 && <div className="lantern-reward">
-      {celebrate && <div className="lantern-celebration" role="status">
-        <span className="lantern-sparks" aria-hidden="true">{Array.from({length: 12}, (_, i) => <i key={i} style={{ '--spark': i } as React.CSSProperties}/>)}</span>
-        <b>All five shards collected!</b><span>Star lantern crafted.</span>
-      </div>}
-      <button type="button" aria-pressed={lantern} onClick={() => { setLantern(!lantern); renderer.current?.setLantern(!lantern); }}>
-        {lantern ? 'Lantern on' : 'Lantern off'}
-      </button>
-      {celebrate && <button type="button" onClick={() => setCelebrate(false)} aria-label="Dismiss celebration">×</button>}
+    {shardsFound === 5 && celebrate && <div className="shard-reward" role="status">
+      <b>All five shards collected!</b>
+      <button type="button" onClick={() => setCelebrate(false)} aria-label="Dismiss celebration">×</button>
     </div>}
     <div className="world-toolbar">
       <p className="world-message" aria-live="polite">{message}</p>

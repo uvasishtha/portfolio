@@ -57,7 +57,6 @@ export class WorkshopRenderer {
   private destinationShard: number | null = null;
   private currentProp: string | null = null;
   private night = false;
-  private lanternEnabled = true;
   private move: MoveDirection = 'down';
   private x = 390;
   private y = 354;
@@ -224,7 +223,6 @@ export class WorkshopRenderer {
   }
 
   setNight(night: boolean) { this.night = night; this.draw(); }
-  setLantern(enabled: boolean) { this.lanternEnabled = enabled; this.draw(); }
   setMovement(direction: MoveDirection, pressed: boolean) {
     if (pressed) { this.keys.add(direction); this.destination = null; this.destinationShard = null; this.destinationProp = null; this.shardRoute = []; }
     else this.keys.delete(direction);
@@ -320,7 +318,7 @@ export class WorkshopRenderer {
     this.destinationShard = null;
     this.shardRoute = [];
     this.onShardCount(this.foundShards.size);
-    this.announce(this.foundShards.size === this.shards.length ? 'All five star shards found! The workshop is glowing.' : `Star shard found · ${this.foundShards.size} of ${this.shards.length}.`);
+    this.announce(this.foundShards.size === this.shards.length ? 'All five star shards found!' : `Star shard found · ${this.foundShards.size} of ${this.shards.length}.`);
     this.spawn(this.shards[index].x, this.shards[index].y, 14);
   }
 
@@ -657,14 +655,6 @@ export class WorkshopRenderer {
     ctx.globalAlpha = 1;
     this.drawFurniture(ctx);
     this.drawShards(ctx);
-    if (this.foundShards.size === this.shards.length && this.lanternEnabled) {
-      // The completed collection lights the room.
-      const lantern = ctx.createRadialGradient(380, 180, 10, 380, 180, 360);
-      lantern.addColorStop(0, 'rgba(255,222,119,.32)');
-      lantern.addColorStop(1, 'rgba(255,222,119,0)');
-      ctx.fillStyle = lantern; ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    }
-    // Local cursor lantern; it softly pools light over the room and fades into night.
     const lightPoint = this.pointer ?? { x: this.x - 15, y: this.y - 28 };
     const light = ctx.createRadialGradient(lightPoint.x, lightPoint.y, 2, lightPoint.x, lightPoint.y, 170);
     light.addColorStop(0, this.night ? 'rgba(255,222,145,.27)' : 'rgba(255,249,219,.22)');
