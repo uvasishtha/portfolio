@@ -256,3 +256,76 @@ button.inventory-player-badge:hover { background: #ffecc6; }
 .site-page .portfolio-frame .inventory-tile--green {
   --tile: #b7a5d3; --light: #e1d4ee; --shade: #846aa3;
 }
+
+/* Walnut and brass carry the interface. Color lives in the objects. */
+:root { --accent-rose: #a84c59; --enamel: #527f89; --ink-deep: #3e3026; }
+.site-page .portfolio-frame .site-header,
+.site-page .portfolio-frame .starlight-topbar,
+.site-page .portfolio-frame .site-footer,
+.site-page .portfolio-frame .starlight-bottom {
+  background-color: #57402e;
+  background-image: repeating-linear-gradient(0deg, #e3ad6920 0 1px, transparent 1px 6px);
+  border-color: #d6a365; box-shadow: inset 0 2px #89603d;
+}
+.site-page .portfolio-frame .nav-link {
+  background: #705239; border-color: #a37a50; box-shadow: inset 1px 1px #9c744b;
+}
+.site-page .portfolio-frame .nav-link.is-current,
+.site-page .portfolio-frame .nav-link:hover,
+.site-page .portfolio-frame .nav-link:focus-visible {
+  background: #805c3b; box-shadow: inset 0 -3px #e5bc77;
+}
+.site-page .portfolio-frame .inline-room { background: #594331; border-color: #785638; }
+.site-page .portfolio-frame .inventory-tile--green { --tile: #91b8bb; --light: #cee0d7; --shade: #577f86; }
+.site-page .portfolio-frame .inventory-tile--lavender { --tile: #dda087; --light: #f2cfac; --shade: #ab7059; }
+.site-page .portfolio-frame .inventory-tile--blue { --tile: #91b6cb; --light: #c8dce4; --shade: #5d839c; }
+.site-page .portfolio-frame .inventory-shelf {
+  background: #f3e1b9; border: 3px solid #795034;
+  box-shadow: inset 3px 3px #fff1cd, inset -3px -3px #c69d64, 2px 4px #9e764b55;
+  padding: 12px 14px;
+}
+.site-page .portfolio-frame .inventory-shelf__header h2 { color: #493326; }
+.site-page .portfolio-frame .inventory-tiles {
+  grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px;
+  padding: 8px; background: #765237; border: 2px solid #5c3c29;
+  box-shadow: inset 3px 3px #513625, inset -2px -2px #a57a4c;
+}
+.site-page .portfolio-frame .inventory-tile {
+  min-height: 80px; padding: 5px 8px; gap: 2px;
+  border: 2px solid #795438; background-image: repeating-linear-gradient(0deg, transparent 0 9px, #68432416 10px 11px);
+  box-shadow: inset 2px 2px #fff3d4aa, inset -3px -3px var(--shade), 0 2px #4c3323;
+}
+.site-page .portfolio-frame .inventory-tile__art {
+  width: 52px; height: 52px; background: var(--light); border: 1px solid #9a714e;
+  box-shadow: inset 2px 2px #fff1d4aa, inset -2px -2px var(--shade);
+}
+.site-page .portfolio-frame .inventory-tile__art svg { width: 100%; height: 100%; }
+.site-page .portfolio-frame .inventory-tile b { font-size: clamp(15px,1.4vw,20px); }
+.site-page .portfolio-frame .inventory-tile__number { color: #64452e; }
+.site-page .portfolio-frame .inventory-readout { background: #e8d2a6; border-color: #c5a274; }
+@media (min-width: 1200px) and (min-height: 760px) {
+  .site-page .portfolio-frame .inventory-tile__art { width: 58px; height: 58px; }
+  .site-page .portfolio-frame .inventory-tile { min-height: 88px; }
+}
+.site-page .portfolio-frame .rail-panel.quest-carousel {
+  position: relative; padding: 14px 12px 10px;
+  background: #855536 url('/timber-grain.svg') repeat;
+  border: 3px solid #563823;
+  box-shadow: inset 3px 3px #bd8a55, inset -3px -3px #62402a, 2px 4px #69482d55;
+}
+.quest-carousel .rail-heading { align-items: center; justify-content: flex-start; gap: 8px; border-color: #c08b54; }
+.quest-carousel .log-end { width: 29px; height: 29px; flex: none; }
+.quest-carousel .rail-heading h2, .quest-carousel .quest-progress { color: #fff0cd; }
+.quest-carousel .rail-heading span, .quest-carousel .quest-carousel__controls { color: #ffe0ad; }
+.quest-carousel .quest-progress { margin-left: auto; }
+.quest-carousel .quest-slide { border-color: #795031; background: #f1d6a6; box-shadow: inset 2px 2px #fff0cf; }
+.quest-carousel .quest-slide--pink { background: #ebc0a5; }
+.quest-carousel .quest-slide--gold { background: #efd298; }
+.quest-carousel .quest-carousel__controls button { background: #e0b67c; }
+@media (max-width: 550px) {
+  .site-page .portfolio-frame .inventory-shelf { padding: 8px; }
+  .site-page .portfolio-frame .inventory-tiles { padding: 5px; gap: 5px; }
+  .site-page .portfolio-frame .inventory-tile { min-height: 58px; padding: 3px; }
+  .site-page .portfolio-frame .inventory-tile__art { width: 32px; height: 32px; }
+  .site-page .portfolio-frame .inventory-tile b { font-size: 14px; }
+}

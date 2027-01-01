@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { projects } from '@/content/site';
 import { InventoryArt } from './InventoryArt';
+import { LogEnd } from './LogEnd';
 import { buildIcons, type Project } from './InventoryShelf';
 import { playWorkshopSound } from './workshopSound';
 
@@ -28,7 +29,7 @@ export function WorkshopRail({ onPreview, completed, complete }: {
   const finish = (id: string) => { complete(id); playWorkshopSound('complete'); };
   return <aside className="workshop-rail" aria-label="Quests and builds">
     <section className="rail-panel quest-carousel" aria-labelledby="quests-title">
-      <header className="rail-heading"><div><span>EXPLORER JOURNAL</span><h2 id="quests-title">Side quests</h2></div>
+      <header className="rail-heading"><LogEnd /><div><span>QUEST BOARD</span><h2 id="quests-title">Side quests</h2></div>
         <b className="quest-progress">{completed.length} / 2</b></header>
       <div className="quest-carousel__track" ref={carousel} onScroll={() => {
         const track = carousel.current;

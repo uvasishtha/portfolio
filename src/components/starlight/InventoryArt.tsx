@@ -1,7 +1,7 @@
 export type InventoryIcon = 'profile' | 'journal' | 'toolbox' | 'sketchbook' | 'letter' | 'document' | 'energy' | 'grid' | 'heat' | 'health' | 'food' | 'budget' | 'star';
 
 const ink = '#654531', edge = '#986441', paper = '#fff0ce', gold = '#f5cb68';
-const rose = '#e989a5', sage = '#8cb978', sky = '#86c5dc', lilac = '#ae99db';
+const rose = '#e989a5', sage = '#8cb978', sky = '#86c5dc', lilac = '#c58b73';
 
 /** Hand drawn at 48 pixels so the objects retain their detail at larger sizes. */
 export function InventoryArt({ icon, size = 58 }: { icon: InventoryIcon; size?: number }) {
@@ -86,7 +86,47 @@ export function InventoryArt({ icon, size = 58 }: { icon: InventoryIcon; size?: 
       </>;
     }
   }
+  // Small highlights, bindings and fittings distinguish the objects at slot size.
+  const details: Record<InventoryIcon, React.ReactNode> = {
+    profile: <>
+      <path fill="#a77554" d="M16 11h3v2h-3zM21 9h9v2h-9zM12 19h2v11h-2z"/>
+      <path fill="#edb897" d="M18 19h3v2h-3zM24 26h3v2h-3z"/>
+      <path fill="#d49b60" d="M14 35h3v4h-3zM33 35h3v4h-3z"/>
+    </>,
+    journal: <>
+      <path fill="#91623c" d="M11 15h4v2h-4zM11 22h4v2h-4zM11 29h4v2h-4zM17 32h12v1H17z"/>
+      <path fill="#fff0b8" d="M16 14h15v1H16zM16 30h2v2h-2z"/>
+    </>,
+    sketchbook: <>
+      <path fill="#547d91" d="M11 14h3v17h-3zM17 31h12v2H17z"/>
+      <path fill="#64412e" d="M28 25l8-12 3 2-8 12-5 3z"/>
+      <path fill="#f4c56a" d="M29 24l7-10 2 1-7 11z"/>
+      <path fill="#dc8290" d="M35 15l2-3 3 2-2 3z"/>
+    </>,
+    document: <>
+      <path fill="#b76568" d="M11 13h3v19h-3zM27 29h5v9h-2v-2h-3z"/>
+      <path fill="#e9be6c" d="M26 26h7v5h-7z"/>
+      <path fill="#fff0c9" d="M28 27h3v2h-3zM16 14h14v2H16z"/>
+    </>,
+    toolbox: <>
+      <path fill="#416e75" d="M8 31h10v3H8zM29 31h10v3H29z"/>
+      <path fill="#f5d387" d="M9 24h3v3H9zM35 24h3v3h-3zM23 27h2v3h-2z"/>
+      <path fill="#d1ddd0" d="M10 29h8v1h-8zM30 29h8v1h-8z"/>
+    </>,
+    letter: <>
+      <path fill="#a66b55" d="M10 35h4v2h-4zM34 35h4v2h-4z"/>
+      <path fill="#ffd29b" d="M22 31h4v2h-4z"/>
+      <path fill="#fff5d8" d="M16 15h13v1H16z"/>
+    </>,
+    star: <path fill="#d59b45" d="M25 27h3v5h-3zM30 24h5v2h-5z"/>,
+    grid: <path fill="#e8c482" d="M13 18h2v10h-2zM16 28h17v1H16z"/>,
+    heat: <path fill="#e8c482" d="M13 18h2v10h-2zM16 28h17v1H16z"/>,
+    energy: <path fill="#e8c482" d="M13 18h2v10h-2zM16 28h17v1H16z"/>,
+    health: <path fill="#e8c482" d="M13 18h2v10h-2zM16 28h17v1H16z"/>,
+    food: <path fill="#e8c482" d="M13 18h2v10h-2zM16 28h17v1H16z"/>,
+    budget: <path fill="#e8c482" d="M13 18h2v10h-2zM16 28h17v1H16z"/>
+  };
   return <svg viewBox="0 0 48 48" width={size} height={size} shapeRendering="crispEdges" aria-hidden="true" focusable="false">
-    <path fill="#65453133" d="M8 42h32v3H8z"/>{art}
+    <path fill="#65453133" d="M8 42h32v3H8z"/>{art}{details[icon]}
   </svg>;
 }
