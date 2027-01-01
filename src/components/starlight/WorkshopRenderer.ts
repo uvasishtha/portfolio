@@ -12,7 +12,7 @@ const HEIGHT = 448;
 const TILE = 32;
 const colors = {
   pink: '#f58baa', pinkDeep: '#ca6384', green: '#9acb79', greenDeep: '#5c865f',
-  blue: '#89cfe9', lavender: '#bea6eb', yellow: '#ffd66b', cream: '#fff4dd',
+  blue: '#89cfe9', lavender: '#83a8b3', yellow: '#ffd66b', cream: '#fff4dd',
   ink: '#382c29', wood: '#b77b4f', woodLight: '#e2ae72', woodDark: '#654531'
 };
 
@@ -303,7 +303,7 @@ export class WorkshopRenderer {
     const dark = this.night ? '#5d5877' : '#c99f78';
     ctx.fillStyle = this.night ? '#4b4668' : '#7a6684'; ctx.fillRect(0, 0, WIDTH, HEIGHT);
     const wall = ctx.createLinearGradient(0, 0, 0, 104);
-    wall.addColorStop(0, this.night ? '#3e3b61' : '#887aa6'); wall.addColorStop(1, this.night ? '#625b7d' : '#d1a6bb');
+    wall.addColorStop(0, this.night ? '#3e3b61' : '#a88a70'); wall.addColorStop(1, this.night ? '#625b7d' : '#d9ad8a');
     ctx.fillStyle = wall; ctx.fillRect(0, 0, WIDTH, 104);
     for (let y = 0; y < 104; y += 16) { ctx.fillStyle = y % 32 ? 'rgba(255,255,255,.035)' : 'rgba(52,39,70,.09)'; ctx.fillRect(0, y, WIDTH, 2); }
     for (let row = 0, y = 104; y < HEIGHT; row++, y += TILE) {
@@ -317,8 +317,8 @@ export class WorkshopRenderer {
       }
     }
     // Starlight rug: woven checker, piping, and a small floral compass.
-    ctx.fillStyle = this.night ? '#554976' : '#9b7cb1'; ctx.fillRect(173, 244, 330, 170);
-    ctx.fillStyle = this.night ? '#8b76ad' : '#d59bbc'; ctx.fillRect(181, 252, 314, 154);
+    ctx.fillStyle = this.night ? '#694936' : '#a7664c'; ctx.fillRect(173, 244, 330, 170);
+    ctx.fillStyle = this.night ? '#97694f' : '#cc8865'; ctx.fillRect(181, 252, 314, 154);
     for (let y = 260; y < 399; y += 18) for (let x = 190; x < 487; x += 18) { ctx.fillStyle = ((x + y) / 18) % 2 ? 'rgba(255,245,220,.17)' : 'rgba(78,55,99,.14)'; ctx.fillRect(x, y, 9, 9); }
     ctx.strokeStyle = this.night ? '#d9c3ff' : '#fff0ce'; ctx.lineWidth = 3; ctx.strokeRect(190, 261, 296, 136);
     ctx.fillStyle = colors.yellow; ctx.fillRect(327, 318, 20, 4); ctx.fillRect(335, 310, 4, 20);
@@ -438,7 +438,7 @@ export class WorkshopRenderer {
     ctx.fillStyle = colors.yellow; ctx.fillRect(458, 164, 6, 6); ctx.fillRect(560, 164, 6, 6); ctx.fillRect(652, 164, 6, 6);
     // CRT monitor, beveled casing, screen scanlines, and dial.
     ctx.fillStyle = colors.woodDark; ctx.fillRect(489, 43, 103, 79); ctx.fillRect(506, 116, 70, 7); ctx.fillRect(531, 121, 19, 8);
-    ctx.fillStyle = '#6d5c78'; ctx.fillRect(495, 49, 91, 64);
+    ctx.fillStyle = '#725641'; ctx.fillRect(495, 49, 91, 64);
     const screen = ctx.createLinearGradient(0, 50, 0, 110);
     screen.addColorStop(0, this.night ? '#273654' : '#83c4ce'); screen.addColorStop(1, this.night ? '#4b4777' : '#b6e5d3');
     ctx.fillStyle = screen; ctx.fillRect(502, 56, 76, 50);

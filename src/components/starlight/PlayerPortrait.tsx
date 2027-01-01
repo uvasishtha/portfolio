@@ -1,7 +1,7 @@
 export function PlayerPortrait() {
   return <svg viewBox="0 0 32 32" width="44" height="44" shapeRendering="crispEdges" aria-hidden="true">
-    <path d="M0 0h32v32H0z" fill="#c8b9dc"/>
-    <path d="M0 24h32v8H0z" fill="#a395bf"/>
+    <path d="M0 0h32v32H0z" fill="#dfc59e"/>
+    <path d="M0 24h32v8H0z" fill="#bf9b6e"/>
     <path d="M8 8h3V5h12v3h3v15h-3v4H8v-5H6V12h2z" fill="#51392f"/>
     <path d="M10 8h4V6h8v3h3v11h-3v5H10v-5H8v-9h2z" fill="#80513c"/>
     <path d="M11 12h3V9h7v3h3v8h-3v3h-8v-3h-3v-6h1z" fill="#e6ae83"/>
@@ -10,8 +10,8 @@ export function PlayerPortrait() {
     <path d="M13 16h3v2h-3zm7 0h3v2h-3z" fill="#e6c5a2"/>
     <path d="M15 16h1v2h-1zm6 0h1v2h-1z" fill="#51392f"/>
     <path d="M17 21h4v1h-4z" fill="#b96d62"/>
-    <path d="M7 26h4v-3h4v2h7v-2h3v3h3v6H5v-4h2z" fill="#67577d"/>
-    <path d="M9 26h5v2h9v-2h3v6H8z" fill="#9987b8"/>
+    <path d="M7 26h4v-3h4v2h7v-2h3v3h3v6H5v-4h2z" fill="#80573a"/>
+    <path d="M9 26h5v2h9v-2h3v6H8z" fill="#b78457"/>
     <path d="M14 24h3v3h4v-3h2v4h-9z" fill="#f6d080"/>
     <path d="M7 8h3V5h4v4h3v3h-6v-2H7z" fill="#d26c86"/>
     <path d="M9 7h3v2H9z" fill="#ffb7c5"/>

@@ -1,7 +1,7 @@
 export type InventoryIcon = 'profile' | 'journal' | 'toolbox' | 'sketchbook' | 'letter' | 'document' | 'energy' | 'grid' | 'heat' | 'health' | 'food' | 'budget' | 'star';
 
 const ink = '#654531', edge = '#986441', paper = '#fff0ce', gold = '#f5cb68';
-const rose = '#e989a5', sage = '#8cb978', sky = '#86c5dc', lilac = '#c58b73';
+const rose = '#e989a5', sage = '#7fa9a5', sky = '#86c5dc', lilac = '#c58b73';
 
 /** Hand drawn at 48 pixels so the objects retain their detail at larger sizes. */
 export function InventoryArt({ icon, size = 58 }: { icon: InventoryIcon; size?: number }) {
