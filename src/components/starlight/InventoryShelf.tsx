@@ -13,13 +13,13 @@ export const buildIcons: Record<string, InventoryIcon> = {
   'Food Delivery Analytics': 'food', TritonBudget: 'budget'
 };
 
-export function InventoryShelf({ preview, onVisit }: { preview: Project | null; onVisit: (href: string) => void }) {
+export function InventoryShelf({ preview, onVisit, onPlayer }: { preview: Project | null; onVisit: (href: string) => void; onPlayer: () => void }) {
   const [selected, setSelected] = useState<string | null>(null);
   const active = navigation.find(item => item.label === selected);
   return <section className="game-inventory inventory-shelf" aria-labelledby="inventory-heading">
     <header className="inventory-shelf__header">
       <div><span>STARLIGHT WORKSHOP · COLLECTION</span><h2 id="inventory-heading">Inventory</h2></div>
-      <div className="inventory-player-badge"><PlayerPortrait /><span><b>URVI V.</b><small>PLAYER 01</small></span></div>
+      <button className="inventory-player-badge" type="button" onClick={onPlayer} aria-haspopup="dialog" aria-label="Open Urvi Vasishtha player file"><PlayerPortrait /><span><b>URVI V.</b><small>PLAYER 01 ↗</small></span></button>
     </header>
     <div className="inventory-section__heading"><span>01 / PORTFOLIO ITEMS</span><i /></div>
     <nav className="inventory-tiles" aria-label="Portfolio inventory" onMouseLeave={() => setSelected(null)}>

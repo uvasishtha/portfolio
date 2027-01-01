@@ -134,3 +134,52 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .portfolio-continuing a { transition: none; }
 }
+
+/* Player file and tactile inventory feedback. */
+.player-name-button {
+  padding: 0; border: 0; background: transparent; color: #f69ab2;
+  font: inherit; cursor: pointer; text-decoration: underline;
+  text-decoration-color: #f69ab270; text-underline-offset: 5px;
+}
+.player-name-button:hover { color: #ffd5df; text-decoration-color: currentColor; }
+button.inventory-player-badge { cursor: pointer; text-align: left; }
+button.inventory-player-badge:hover { background: #ffecc6; }
+.player-card-dialog {
+  width: min(460px, calc(100% - 30px)); max-height: calc(100% - 32px);
+  padding: 7px; border: 2px solid #9b7457; background: #48334e;
+  color: #392e37; box-shadow: 4px 5px #302439, 0 14px 40px #2e203e55;
+}
+.player-card-dialog::backdrop { background: #30243999; }
+.player-card-dialog__inner { border: 2px solid #ae885d; background: #fff0d2; }
+.player-card-dialog__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 9px; background: #60465d; color: #ffe5b5;
+  font: 400 14px 'VT323', monospace; letter-spacing: 1px;
+}
+.player-card-dialog__bar button {
+  cursor: pointer; border: 1px solid #cda875; background: #48334e; color: #ffe5b5;
+  width: 27px; height: 25px; line-height: 1;
+}
+.player-card-dialog__identity { display: flex; gap: 15px; align-items: center; padding: 19px 16px; }
+.player-card-dialog__portrait { padding: 4px; border: 2px solid #8d6a50; background: #d9b47c; box-shadow: 2px 2px #b99264; }
+.player-card-dialog__portrait svg { display: block; width: 72px; height: 72px; }
+.player-card-dialog__eyebrow, .player-card-dialog__stats small {
+  color: #76583f; font: 400 12px 'VT323', monospace; letter-spacing: .7px;
+}
+.player-card-dialog__identity h2 { margin: 3px 0; font: 600 27px/1 'Pixelify Sans', sans-serif; }
+.player-card-dialog__identity p { margin: 5px 0 0; color: #69584e; font: 400 14px 'VT323', monospace; }
+.player-card-dialog__stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0 16px; border-block: 1px solid #c4a77d; }
+.player-card-dialog__stats > div { display: grid; gap: 4px; padding: 9px 5px; }
+.player-card-dialog__stats b { font: 600 14px 'Pixelify Sans', sans-serif; }
+.player-card-dialog__actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 15px 16px; }
+.player-card-dialog__actions a {
+  padding: 7px 10px; background: #e6c88d; border: 1px solid #98744e;
+  box-shadow: 1px 2px #b08c60; font: 500 16px 'Pixelify Sans', sans-serif;
+}
+.player-card-dialog__actions a:hover { background: #f3dba5; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .inventory-tile:hover .inventory-tile__art svg { animation: item-inspect .32s steps(4,end); }
+  .build-card:hover .build-card__art, .inventory-player-badge:hover svg { transform: translateY(-2px); }
+  .build-card__art, .inventory-player-badge svg { transition: transform .16s ease; }
+}
+@keyframes item-inspect { 50% { transform: translateY(-3px) rotate(-3deg); } }

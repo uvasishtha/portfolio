@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CursorField } from '@/components/CursorField';
 import { PortfolioFrame } from '@/components/PortfolioFrame';
 import { BrandMark } from '@/components/BrandMark';
@@ -11,11 +11,14 @@ import { WorkshopRail } from './WorkshopRail';
 import { GameIntro } from './GameIntro';
 import { WorkshopWorld } from './WorkshopWorld';
 import { WorkshopHorizon } from './WorkshopHorizon';
+import { PlayerCard } from './PlayerCard';
 import { playWorkshopSound, setWorkshopSoundEnabled, type WorkshopSound } from './workshopSound';
 import './starlight.css';
 import './inventory-workshop.css';
 
 export function StarlightWorkshop() {
+  const playerCard = useRef<HTMLDialogElement>(null);
+  const openPlayer = () => { playerCard.current?.showModal(); playWorkshopSound('open'); };
   const [night, setNight] = useState(false);
   const [panel, setPanel] = useState<'room' | 'quests' | 'builds'>('room');
   const [sound, setSound] = useState(false);
@@ -51,7 +54,7 @@ export function StarlightWorkshop() {
     <PortfolioFrame>
         <header className="starlight-topbar">
           <Link className="starlight-brand-mark" href="/" aria-label="Urvi Vasishtha home"><BrandMark /></Link>
-          <div className="starlight-brand-copy"><span>STARLIGHT WORKSHOP · PLAYER ONE</span><h1>Hi, it&apos;s <em>Urvi.</em></h1></div>
+          <div className="starlight-brand-copy"><span>STARLIGHT WORKSHOP · PLAYER ONE</span><h1>Hi, it&apos;s <button className="player-name-button" type="button" onClick={openPlayer} aria-haspopup="dialog">Urvi.</button></h1></div>
           <WorkshopHorizon />
           <div className="starlight-links" aria-label="Professional links">
             <a href={siteLinks.github} target="_blank" rel="noreferrer">GitHub <b aria-hidden="true">↗</b></a>
@@ -68,7 +71,7 @@ export function StarlightWorkshop() {
 
         <main className="starlight-layout inventory-layout" data-panel={panel}>
           <div className="workshop-main">
-            <InventoryShelf preview={preview} onVisit={visit} />
+            <InventoryShelf preview={preview} onVisit={visit} onPlayer={openPlayer} />
             <nav className="workshop-panel-tabs" aria-label="Workshop panels">
               {(['room', 'quests', 'builds'] as const).map(item => <button key={item} type="button"
                 aria-pressed={panel === item} onClick={() => { setPanel(item); setPreview(null); }}>
@@ -92,6 +95,7 @@ export function StarlightWorkshop() {
           <span className="starlight-email"><a href={siteLinks.email}>EMAIL URVI ↗</a></span>
         </footer>
     </PortfolioFrame>
+    <PlayerCard dialogRef={playerCard} completed={visited.length} onAbout={() => complete('maker')} />
     <GameIntro />
   </div>;
 }
