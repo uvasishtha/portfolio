@@ -48,7 +48,7 @@ export function StarlightWorkshop() {
 
   return <div className={'site-page starlight-page' + (night ? ' is-night' : '')}>
     <CursorField />
-    <PortfolioFrame workshop>
+    <PortfolioFrame>
         <header className="starlight-topbar">
           <Link className="starlight-brand-mark" href="/" aria-label="Urvi Vasishtha home"><BrandMark /></Link>
           <div className="starlight-brand-copy"><span>STARLIGHT WORKSHOP · PLAYER ONE</span><h1>Hi, it&apos;s <em>Urvi.</em></h1></div>

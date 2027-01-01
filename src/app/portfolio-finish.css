@@ -41,13 +41,24 @@
 .site-page .portfolio-frame .frame-stud { display: none; }
 .site-page .portfolio-frame .frame-bevel::before,
 .site-page .portfolio-frame .frame-bevel::after { display: none; }
-@media (min-width: 901px) and (min-height: 700px) {
-  .site-page .portfolio-frame.starlight-frame { height: calc(100svh - 24px); }
-  .site-page .portfolio-frame.starlight-frame .frame-bevel,
-  .site-page .portfolio-frame.starlight-frame .frame-interior { height: 100%; min-height: 0; }
+.site-page, .starlight-page.site-page { padding: 0; background: transparent; }
+.site-page .portfolio-frame {
+  box-shadow: inset 3px 3px #bd895c, inset -3px -3px #402b27;
 }
-.starlight-page.site-page { padding: 0; background: transparent; }
-.site-page:not(.starlight-page) { padding: 0; }
+.site-page .portfolio-frame .frame-interior {
+  position: relative;
+  overflow: hidden;
+}
+.starlight-page .portfolio-frame .frame-interior {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 901px) and (min-height: 700px) {
+  .starlight-page .portfolio-frame { height: calc(100svh - 24px); }
+  .starlight-page .portfolio-frame .frame-bevel,
+  .starlight-page .portfolio-frame .frame-interior { height: 100%; min-height: 0; }
+}
+.starlight-page.is-night .portfolio-frame .frame-interior { background-color: #ded2e7; }
 .site-page .portfolio-frame .site-header {
   padding: 15px clamp(18px, 3vw, 42px) 10px;
   gap: 14px;
