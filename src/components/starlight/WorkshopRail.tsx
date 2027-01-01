@@ -58,8 +58,7 @@ export function WorkshopRail({ onPreview, completed, complete }: {
     </section>
 
     <section className="rail-panel build-rail" aria-labelledby="builds-title">
-      <header className="rail-heading"><div><span>PROJECT SCROLL</span><h2 id="builds-title">Live builds</h2></div><b className="rail-count">{projects.length}</b></header>
-      <p className="rail-hint">Explore the workshop catalogue.</p>
+      <header className="rail-heading"><div><h2 id="builds-title">Live builds</h2></div><b className="rail-count">{projects.length}</b></header>
       <div className="build-rail__scroll" onMouseLeave={() => onPreview(null)}>
         {projects.map(project => <article key={project.name} className={'build-card build-card--' + project.accent}
           onMouseEnter={() => onPreview(project)} onFocus={() => onPreview(project)}
