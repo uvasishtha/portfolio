@@ -423,3 +423,36 @@ button.inventory-player-badge:hover { background: #ffecc6; }
 .build-rail__scroll::-webkit-scrollbar { width: 6px; }
 .build-rail__scroll::-webkit-scrollbar-thumb { background: #b29264; }
 .build-rail__scroll::-webkit-scrollbar-track { background: #ebd8b3; }
+
+/* Bright collectible colors, with small brass fittings on each pocket. */
+.site-page .portfolio-frame .inventory-shelf { background: #fff0d0; }
+.site-page .portfolio-frame .inventory-tiles {
+  background-color: #825637;
+  box-shadow: inset 3px 3px #694329, inset -2px -2px #ba8853;
+}
+.site-page .portfolio-frame .inventory-tile--pink { --tile: #efaaae; --light: #ffe0d3; --shade: #c17a79; }
+.site-page .portfolio-frame .inventory-tile--yellow { --tile: #f0c767; --light: #ffe8a5; --shade: #bf9644; }
+.site-page .portfolio-frame .inventory-tile--green { --tile: #9ec79d; --light: #d4e7b8; --shade: #6f9c75; }
+.site-page .portfolio-frame .inventory-tile--blue { --tile: #91c7dc; --light: #c9e5ea; --shade: #659ab1; }
+.site-page .portfolio-frame .inventory-tile--lavender { --tile: #e9a685; --light: #ffdab5; --shade: #ba795e; }
+.site-page .portfolio-frame .inventory-tile--cream { --tile: #e0b581; --light: #f8d7a2; --shade: #ad8254; }
+.site-page .portfolio-frame .inventory-tile {
+  background-image: repeating-linear-gradient(0deg, transparent 0 11px, #6843240b 12px 13px);
+}
+.site-page .portfolio-frame .inventory-tile::before,
+.site-page .portfolio-frame .inventory-tile::after {
+  content: ''; position: absolute; width: 7px; height: 7px; pointer-events: none;
+  border: 1px solid #795438; background: #efca84; box-shadow: inset 1px 1px #fff0bb;
+}
+.site-page .portfolio-frame .inventory-tile::before { top: 4px; right: 4px; }
+.site-page .portfolio-frame .inventory-tile::after { bottom: 4px; left: 4px; }
+.site-page .portfolio-frame .inventory-tile__art {
+  background: var(--light); border-color: #a77e53;
+}
+.site-page .portfolio-frame .inventory-readout { background: #f3dfb1; }
+.workshop-horizon { border-color: #9a7049; box-shadow: 0 2px #c39965; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .inventory-tile:hover .inventory-tile__art svg,
+  .inventory-tile:focus-visible .inventory-tile__art svg { animation: collectible-bob .4s steps(4,end); }
+}
+@keyframes collectible-bob { 50% { transform: translateY(-4px) rotate(-4deg); } }
