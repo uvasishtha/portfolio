@@ -1,7 +1,7 @@
 export type WorkshopSound = 'select' | 'open' | 'collect' | 'complete' | 'switch';
 
 const notes: Record<WorkshopSound, number[]> = {
-  select: [660], open: [523, 659], collect: [784, 1047], complete: [523, 659, 784, 1047, 1319, 1568], switch: [440, 587]
+  select: [660], open: [523, 659], collect: [784, 1047], complete: [659, 784, 1047], switch: [440, 587]
 };
 
 let context: AudioContext | undefined;
@@ -23,7 +23,7 @@ export function playWorkshopSound(sound: WorkshopSound) {
   notes[sound].forEach((frequency, index) => {
     const oscillator = context!.createOscillator();
     const gain = context!.createGain();
-    const time = start + index * (sound === 'complete' ? .12 : .075);
+    const time = start + index * .075;
     oscillator.type = 'triangle';
     oscillator.frequency.value = frequency;
     gain.gain.setValueAtTime(0, time);

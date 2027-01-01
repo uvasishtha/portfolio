@@ -8,6 +8,7 @@ import { BrandMark } from '@/components/BrandMark';
 import { siteLinks } from '@/content/site';
 import { InventoryShelf, type Project } from './InventoryShelf';
 import { WorkshopRail } from './WorkshopRail';
+import { GameIntro } from './GameIntro';
 import { WorkshopWorld } from './WorkshopWorld';
 import { playWorkshopSound, setWorkshopSoundEnabled, type WorkshopSound } from './workshopSound';
 import './starlight.css';
@@ -21,12 +22,7 @@ export function StarlightWorkshop() {
   const [visited, setVisited] = useState<string[]>([]);
 
   useEffect(() => {
-    const syncPanel = () => {
-      const hash = window.location.hash.slice(1);
-      if (hash === 'room' || hash === 'quests' || hash === 'builds') setPanel(hash);
-    };
     const restore = requestAnimationFrame(() => {
-      syncPanel();
       try {
         const saved: unknown = JSON.parse(localStorage.getItem('starlight-routes') ?? '[]');
         if (Array.isArray(saved)) setVisited(saved.filter((value): value is string => typeof value === 'string'));
@@ -37,8 +33,7 @@ export function StarlightWorkshop() {
       if (['select', 'open', 'collect', 'complete', 'switch'].includes(detail)) playWorkshopSound(detail);
     };
     window.addEventListener('workshop-sound', onSound);
-    window.addEventListener('hashchange', syncPanel);
-    return () => { cancelAnimationFrame(restore); window.removeEventListener('workshop-sound', onSound); window.removeEventListener('hashchange', syncPanel); setWorkshopSoundEnabled(false); };
+    return () => { cancelAnimationFrame(restore); window.removeEventListener('workshop-sound', onSound); setWorkshopSoundEnabled(false); };
   }, []);
 
   const complete = (id: string) => {
@@ -58,7 +53,7 @@ export function StarlightWorkshop() {
         <span className="frame-stud frame-stud--nw" aria-hidden="true" /><span className="frame-stud frame-stud--ne" aria-hidden="true" />
         <header className="starlight-topbar">
           <Link className="starlight-brand-mark" href="/" aria-label="Urvi Vasishtha home"><BrandMark /></Link>
-          <div className="starlight-brand-copy"><span>HI, I&apos;M URVI · PLAYER ONE</span><h1>Starlight <em>Workshop</em></h1></div>
+          <div className="starlight-brand-copy"><span>STARLIGHT WORKSHOP · PLAYER ONE</span><h1>Hi, it&apos;s <em>Urvi.</em></h1></div>
           <div className="starlight-links" aria-label="Professional links">
             <a href={siteLinks.github} target="_blank" rel="noreferrer">GitHub <b aria-hidden="true">↗</b></a>
             <a href={siteLinks.linkedIn} target="_blank" rel="noreferrer">LinkedIn <b aria-hidden="true">↗</b></a>
@@ -75,15 +70,13 @@ export function StarlightWorkshop() {
         <main className="starlight-layout inventory-layout" data-panel={panel}>
           <div className="workshop-main">
             <InventoryShelf preview={preview} onVisit={visit} />
-            <nav className="experience-index workshop-panel-tabs" aria-label="Jump to a workshop section">
-              <a href="#inventory"><span>01</span>Inventory<i aria-hidden="true">↓</i></a>
-              {(['room', 'quests', 'builds'] as const).map(item => <a key={item} href={'#' + item} aria-current={panel === item ? 'location' : undefined}
-                onClick={() => { setPanel(item); setPreview(null); requestAnimationFrame(() => document.getElementById(item)?.scrollIntoView({ block: 'nearest' })); }}>
-                <span>{item === 'room' ? '02' : item === 'quests' ? '03' : '04'}</span>
-                {item === 'room' ? 'Room' : item === 'quests' ? 'Quests' : 'Builds'}<i aria-hidden="true">↓</i>
-              </a>)}
+            <nav className="workshop-panel-tabs" aria-label="Workshop panels">
+              {(['room', 'quests', 'builds'] as const).map(item => <button key={item} type="button"
+                aria-pressed={panel === item} onClick={() => { setPanel(item); setPreview(null); }}>
+                {item === 'room' ? 'Room' : item === 'quests' ? 'Quests' : 'Builds'}
+              </button>)}
             </nav>
-            <section id="room" className="room-bezel inline-room" aria-labelledby="room-title">
+            <section className="room-bezel inline-room" aria-labelledby="room-title">
               <div className="room-bezel__top"><span><i /> STARLIGHT ROOM</span><span>PLAYABLE · 01</span></div>
               <div className="inline-room__heading"><h2 id="room-title">Workshop world</h2>
                 <div><button type="button" onClick={toggleNight}>{night ? 'Day' : 'Night'}</button>
@@ -97,15 +90,11 @@ export function StarlightWorkshop() {
         </main>
         <footer className="starlight-bottom">
           <span className="starlight-status"><i aria-hidden="true" /> URVI VASISHTHA <b>·</b> DATA SCIENCE · UC SAN DIEGO</span>
-          <div className="starlight-mobile-links" aria-label="Professional links">
-            <a href={siteLinks.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href={siteLinks.linkedIn} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href={siteLinks.resume}>Résumé ↗</a>
-          </div>
           <span className="starlight-email"><a href={siteLinks.email}>EMAIL URVI ↗</a></span>
         </footer>
         <span className="frame-stud frame-stud--sw" aria-hidden="true" /><span className="frame-stud frame-stud--se" aria-hidden="true" />
       </div></div>
     </div>
+    <GameIntro />
   </div>;
 }

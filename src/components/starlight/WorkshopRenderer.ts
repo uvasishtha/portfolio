@@ -23,7 +23,7 @@ const props: Prop[] = [
   { id: 'plant', name: 'Window sprout', x: 706, y: 281, approach: { x: 650, y: 284 }, bounds: { x: 682, y: 252, w: 42, h: 50 }, hint: 'Growing patiently in the window light.' }
 ];
 
-const shardAnchors: StarShard[] = [
+const shards: StarShard[] = [
   { x: 190, y: 335, color: colors.pink },
   { x: 365, y: 229, color: colors.blue },
   { x: 410, y: 328, color: colors.yellow },
@@ -76,87 +76,6 @@ export class WorkshopRenderer {
     { x: 390, y: 131, w: 324, h: 123 },
     { x: 680, y: 246, w: 48, h: 56 }
   ];
-  private readonly floor = this.connectedFloor();
-  private readonly shards = this.placeShards();
-  private shardRoute: { x: number; y: number }[] = [];
-
-  // Sample the connected floor from the player's starting position. A shard
-  // needs extra clearance for its drawing as well as the player's collision box.
-  private connectedFloor() {
-    const step = 8;
-    const origin = { x: this.x, y: this.y };
-    const queue = [origin];
-    const seen = new Set([origin.x + ',' + origin.y]);
-    for (let i = 0; i < queue.length; i++) {
-      const point = queue[i];
-      for (const [dx, dy] of [[step, 0], [-step, 0], [0, step], [0, -step]]) {
-        const next = { x: point.x + dx, y: point.y + dy };
-        const key = next.x + ',' + next.y;
-        if (seen.has(key) || this.isBlocked(next.x, next.y)) continue;
-        seen.add(key);
-        queue.push(next);
-      }
-    }
-    return queue;
-  }
-
-  private placeShards(): StarShard[] {
-    const clear = this.floor.filter(point => !this.isBlocked(point.x, point.y, 25));
-    const placed: StarShard[] = [];
-    for (const anchor of shardAnchors) {
-      const candidates = clear.filter(point => placed.every(shard => Math.hypot(shard.x - point.x, shard.y - point.y) >= 50));
-      candidates.sort((a, b) => Math.hypot(a.x - anchor.x, a.y - anchor.y) - Math.hypot(b.x - anchor.x, b.y - anchor.y));
-      if (candidates[0]) placed.push({ ...candidates[0], color: anchor.color });
-    }
-    return placed;
-  }
-
-  private clearLine(a: { x: number; y: number }, b: { x: number; y: number }) {
-    const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 4);
-    for (let i = 1; i <= steps; i++) {
-      if (this.isBlocked(a.x + (b.x - a.x) * i / steps, a.y + (b.y - a.y) * i / steps)) return false;
-    }
-    return true;
-  }
-
-  private routeToShard(target: StarShard) {
-    const here = { x: this.x, y: this.y };
-    if (this.clearLine(here, target)) return [target];
-    const nodes = new Map(this.floor.map(point => [point.x + ',' + point.y, point]));
-    const start = [...this.floor]
-      .sort((a, b) => Math.hypot(a.x - here.x, a.y - here.y) - Math.hypot(b.x - here.x, b.y - here.y))
-      .find(point => this.clearLine(here, point));
-    if (!start) return [];
-    const keyOf = (point: { x: number; y: number }) => point.x + ',' + point.y;
-    const parents = new Map<string, string | null>([[keyOf(start), null]]);
-    const queue = [start];
-    for (let i = 0; i < queue.length && !parents.has(keyOf(target)); i++) {
-      const point = queue[i];
-      for (const [dx, dy] of [[8, 0], [-8, 0], [0, 8], [0, -8]]) {
-        const key = (point.x + dx) + ',' + (point.y + dy);
-        const next = nodes.get(key);
-        if (!next || parents.has(key)) continue;
-        parents.set(key, keyOf(point));
-        queue.push(next);
-      }
-    }
-    if (!parents.has(keyOf(target))) return [];
-    const path: { x: number; y: number }[] = [];
-    for (let key: string | null = keyOf(target); key; key = parents.get(key) ?? null) {
-      const point = nodes.get(key);
-      if (point) path.unshift(point);
-    }
-    const route: { x: number; y: number }[] = [];
-    let from = here;
-    for (let i = 0; i < path.length;) {
-      let end = i;
-      while (end + 1 < path.length && this.clearLine(from, path[end + 1])) end++;
-      route.push(path[end]);
-      from = path[end];
-      i = end + 1;
-    }
-    return route;
-  }
 
   private readonly onKeyDown = (event: KeyboardEvent) => {
     const key = event.key.toLowerCase();
@@ -173,7 +92,6 @@ export class WorkshopRenderer {
     this.destination = null;
     this.destinationProp = null;
     this.destinationShard = null;
-    this.shardRoute = [];
   };
   private readonly onKeyUp = (event: KeyboardEvent) => {
     const map: Record<string, MoveDirection> = { w: 'up', arrowup: 'up', s: 'down', arrowdown: 'down', a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right' };
@@ -224,7 +142,7 @@ export class WorkshopRenderer {
 
   setNight(night: boolean) { this.night = night; this.draw(); }
   setMovement(direction: MoveDirection, pressed: boolean) {
-    if (pressed) { this.keys.add(direction); this.destination = null; this.destinationShard = null; this.destinationProp = null; this.shardRoute = []; }
+    if (pressed) { this.keys.add(direction); this.destination = null; this.destinationShard = null; this.destinationProp = null; }
     else this.keys.delete(direction);
   }
   reset() {
@@ -232,7 +150,6 @@ export class WorkshopRenderer {
     this.cameraX = this.clampCamera(this.x - this.width / this.scale / 2);
     this.cameraY = 0;
     this.destinationShard = null;
-    this.shardRoute = [];
     this.currentProp = null;
     this.announce('Back at the center of the workshop.');
     this.draw();
@@ -259,13 +176,10 @@ export class WorkshopRenderer {
   private onPointerLeave = () => { this.pointer = null; };
   private onPointerDown = (event: PointerEvent) => {
     this.canvas.focus();
-    this.shardRoute = [];
     const point = this.localPoint(event);
-    const shard = this.shards.findIndex((item, index) => !this.foundShards.has(index) && Math.hypot(item.x - point.x, item.y - point.y) < 29);
+    const shard = shards.findIndex((item, index) => !this.foundShards.has(index) && Math.hypot(item.x - point.x, item.y - point.y) < 20);
     if (shard >= 0) {
-      const route = this.routeToShard(this.shards[shard]);
-      this.destination = route.shift() ?? null;
-      this.shardRoute = route;
+      this.destination = { x: shards[shard].x, y: shards[shard].y };
       this.destinationProp = null;
       this.destinationShard = shard;
       this.announce('Walking over to a star shard.');
@@ -287,7 +201,7 @@ export class WorkshopRenderer {
   };
 
   private interact() {
-    const nearbyShard = this.shards.map((shard, index) => ({ shard, index, distance: Math.hypot(shard.x - this.x, shard.y - this.y) }))
+    const nearbyShard = shards.map((shard, index) => ({ shard, index, distance: Math.hypot(shard.x - this.x, shard.y - this.y) }))
       .filter(item => !this.foundShards.has(item.index)).sort((a, b) => a.distance - b.distance)[0];
     if (nearbyShard && nearbyShard.distance < 34) {
       this.collectShard(nearbyShard.index);
@@ -312,14 +226,13 @@ export class WorkshopRenderer {
   private collectShard(index: number) {
     if (this.foundShards.has(index)) return;
     this.foundShards.add(index);
-    announceWorkshopSound(this.foundShards.size === this.shards.length ? 'complete' : 'collect');
+    announceWorkshopSound(this.foundShards.size === shards.length ? 'complete' : 'collect');
     this.destination = null;
     this.destinationProp = null;
     this.destinationShard = null;
-    this.shardRoute = [];
     this.onShardCount(this.foundShards.size);
-    this.announce(this.foundShards.size === this.shards.length ? 'All five star shards found!' : `Star shard found · ${this.foundShards.size} of ${this.shards.length}.`);
-    this.spawn(this.shards[index].x, this.shards[index].y, 14);
+    this.announce(this.foundShards.size === shards.length ? 'All five star shards found! The workshop is glowing.' : `Star shard found · ${this.foundShards.size} of ${shards.length}.`);
+    this.spawn(shards[index].x, shards[index].y, 14);
   }
 
   private spawn(x: number, y: number, count: number) {
@@ -332,7 +245,8 @@ export class WorkshopRenderer {
     }
   }
 
-  private isBlocked(x: number, y: number, radius = 13) {
+  private isBlocked(x: number, y: number) {
+    const radius = 13;
     if (x < 24 + radius || x > WIDTH - 24 - radius || y < 100 + radius || y > HEIGHT - 20) return true;
     return this.blocks.some(box => x + radius > box.x && x - radius < box.x + box.w && y + radius > box.y && y - radius < box.y + box.h);
   }
@@ -342,8 +256,7 @@ export class WorkshopRenderer {
     if (!dx && !dy && this.destination) {
       const vx = this.destination.x - this.x, vy = this.destination.y - this.y, distance = Math.hypot(vx, vy);
       if (distance < 8) {
-        this.destination = this.shardRoute.shift() ?? null;
-        if (this.destination) return;
+        this.destination = null;
         if (this.destinationProp) { this.currentProp = this.destinationProp.id; this.announce(`${this.destinationProp.name}: ${this.destinationProp.hint}`); this.spawn(this.destinationProp.x, this.destinationProp.y - 18, 9); this.destinationProp = null; }
         if (this.destinationShard !== null) this.collectShard(this.destinationShard);
       } else { dx = vx / distance; dy = vy / distance; }
@@ -371,7 +284,7 @@ export class WorkshopRenderer {
       this.announce(`${prop.name}: ${prop.hint}`);
       this.spawn(prop.x, prop.y - 18, 9);
     }
-    if (this.destinationShard !== null && Math.hypot(this.shards[this.destinationShard].x - this.x, this.shards[this.destinationShard].y - this.y) < 17) this.collectShard(this.destinationShard);
+    if (this.destinationShard !== null && Math.hypot(shards[this.destinationShard].x - this.x, shards[this.destinationShard].y - this.y) < 17) this.collectShard(this.destinationShard);
     this.cameraX += (this.clampCamera(this.x - this.width / this.scale / 2) - this.cameraX) * Math.min(1, dt * 4);
     const visibleHeight = this.height / this.scale;
     let cameraTargetY = this.cameraY;
@@ -576,28 +489,17 @@ export class WorkshopRenderer {
   }
 
   private drawShards(ctx: CanvasRenderingContext2D) {
-    this.shards.forEach((shard, index) => {
+    shards.forEach((shard, index) => {
       if (this.foundShards.has(index)) return;
-      const bob = this.reduce ? 0 : Math.round(Math.sin(this.time * 2.2 + index * 1.4) * 3);
+      const bob = this.reduce ? 0 : Math.sin(this.time * 2.2 + index * 1.4) * 3;
       const x = Math.round(shard.x), y = Math.round(shard.y + bob);
-      // A bright, outlined crystal above a visible floor marker.
-      ctx.save();
-      const glow = ctx.createRadialGradient(x, y, 3, x, y, 29);
-      glow.addColorStop(0, 'rgba(255,244,169,.65)');
-      glow.addColorStop(1, 'rgba(255,228,125,0)');
-      ctx.fillStyle = glow; ctx.fillRect(x - 29, y - 29, 58, 58);
-      ctx.fillStyle = '#795645'; ctx.fillRect(x - 15, y + 16, 30, 3);
-      ctx.fillStyle = '#ffe59a'; ctx.fillRect(x - 12, y + 15, 24, 2);
-      const widths = [4, 8, 12, 16, 20, 24, 24, 20, 16, 12, 8, 4];
-      widths.forEach((width, row) => {
-        ctx.fillStyle = '#634352'; ctx.fillRect(x - width / 2, y - 13 + row * 2, width, 2);
-        if (width > 4) {
-          ctx.fillStyle = shard.color; ctx.fillRect(x - width / 2 + 2, y - 13 + row * 2, width - 4, 2);
-          ctx.fillStyle = '#fff1bf'; ctx.fillRect(x - width / 2 + 2, y - 13 + row * 2, Math.max(1, Math.floor((width - 4) / 3)), 2);
-        }
-      });
-      ctx.fillStyle = '#fff4dd'; ctx.fillRect(x - 17, y - 8, 3, 2); ctx.fillRect(x + 15, y + 3, 3, 2);
-      ctx.restore();
+      ctx.fillStyle = 'rgba(56,42,46,.16)'; ctx.fillRect(x - 7, y + 11, 14, 3);
+      ctx.globalAlpha = .3 + (Math.sin(this.time * 2.6 + index) + 1) * .14;
+      ctx.fillStyle = shard.color; ctx.fillRect(x - 9, y - 1, 18, 2); ctx.fillRect(x - 1, y - 9, 2, 18);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = colors.cream; ctx.fillRect(x - 4, y - 5, 8, 10);
+      ctx.fillStyle = shard.color; ctx.fillRect(x - 3, y - 4, 6, 8); ctx.fillRect(x - 5, y - 2, 10, 4);
+      ctx.fillStyle = colors.cream; ctx.fillRect(x - 1, y - 3, 2, 2);
     });
   }
 
@@ -655,6 +557,7 @@ export class WorkshopRenderer {
     ctx.globalAlpha = 1;
     this.drawFurniture(ctx);
     this.drawShards(ctx);
+    // Local cursor lantern; it softly pools light over the room and fades into night.
     const lightPoint = this.pointer ?? { x: this.x - 15, y: this.y - 28 };
     const light = ctx.createRadialGradient(lightPoint.x, lightPoint.y, 2, lightPoint.x, lightPoint.y, 170);
     light.addColorStop(0, this.night ? 'rgba(255,222,145,.27)' : 'rgba(255,249,219,.22)');
