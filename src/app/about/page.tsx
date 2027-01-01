@@ -1,3 +1,4 @@
+import { PageIllustration } from '@/components/PageIllustration';
 import { PageFrame } from '@/components/PageFrame';
 import { PixelGolfer } from '@/components/PixelGolfer';
 import { siteLinks } from '@/content/site';
@@ -10,7 +11,7 @@ const strengths = [
 
 export default function AboutPage() {
   return <PageFrame accent="pink"><main className="inner-page inner-page--about"><div className="content-width">
-    <header className="page-intro page-intro--folio"><span className="page-kicker">PLAYER FILE · 01 / 06</span><h1>Hi, I&apos;m Urvi.</h1><p>A UX curious mind who kept following the questions into more of technology.</p></header>
+    <header className="page-intro page-intro--folio"><span className="page-kicker">PLAYER FILE · 01 / 06</span><h1>Hi, I&apos;m Urvi.</h1><p>A UX curious mind who kept following the questions into more of technology.</p><PageIllustration page="about" /></header>
     <div className="profile-workbench">
       <aside className="profile-card" aria-label="Urvi Vasishtha profile card">
         <div className="profile-card__top"><span>PLAYER PROFILE</span><b>UCSD · 2026</b></div>

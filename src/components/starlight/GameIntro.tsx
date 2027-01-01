@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const logo = ['10001/10001/10001/10001/10001/10001/11111', '10001/10001/10001/01010/00100/00100/00100'];
+const logo = ['10001/10001/10001/10001/10001/10001/11111', '10001/10001/10001/10001/10001/01010/00100'];
 const inks = ['#f58baa', '#ffd66b', '#89cfe9', '#bea6eb', '#9acb79'];
 const markSeen = () => {
   try { sessionStorage.setItem('starlight-workshop-intro', 'seen'); } catch { /* Private browsing can disable session storage. */ }

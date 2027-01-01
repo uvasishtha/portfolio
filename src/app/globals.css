@@ -154,3 +154,19 @@ body{background-color:#eadcc6;background-image:radial-gradient(ellipse at 50% 7%
 .experience-highlights{display:grid;gap:7px;margin:10px 0 0;padding:0;list-style:none}.experience-highlights li{position:relative;padding-left:12px;color:#62554a;font-size:13px;line-height:1.6}.experience-highlights li:before{position:absolute;top:.58em;left:0;width:5px;height:5px;background:var(--chapter-accent);content:''}
 .experience-next{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:40px;padding:15px 17px;background:#eaf0df;border-top:2px solid #79ba65;border-bottom:1px solid #c4d2ad}.experience-next>div>span{color:#6e8a58;font:400 12px 'VT323',monospace;letter-spacing:.75px}.experience-next h2{margin:3px 0;color:#453a37;font:600 20px/1.2 'Pixelify Sans',sans-serif}.experience-next p{margin:0;color:#6d6256;font-size:13px}.experience-next>a{display:flex;align-items:center;gap:11px;flex:none;padding:8px 11px;background:#fff7e3;border:1px solid #9eb389;box-shadow:2px 2px 0 #c2d2ac;color:#4e6544;font:500 15px 'Pixelify Sans',sans-serif;transition:transform .18s ease,background .18s ease}.experience-next>a:hover,.experience-next>a:focus-visible{transform:translateY(-2px);background:#fffdf4}.experience-next>a span{font:400 20px 'VT323',monospace}
 @media(max-width:600px){.experience-next{align-items:flex-start;flex-direction:column;gap:11px;margin-top:30px;padding:13px}.experience-next>a{align-self:flex-start}}
+
+/* Illustrated section headers */
+.page-intro--folio { padding-right: 168px; min-height: 112px; justify-content: center; }
+.page-intro--folio::after { display: none; }
+.page-illustration { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 136px; height: auto;
+  border: 2px solid #80563d; box-shadow: 3px 3px #cba579; }
+@media (max-width: 720px) {
+  .page-intro--folio { padding-right: 98px; min-height: 90px; }
+  .page-illustration { right: 8px; width: 78px; }
+  .page-intro--folio h1, .page-intro--folio > p { max-width: 100%; }
+}
+.project-art__scene { position: relative; width: 100%; }
+.project-art__scene > svg { display: block; width: 100%; height: auto; }
+.project-art__icon { position: absolute; left: 50%; top: 41%; transform: translate(-50%, -50%); width: 38%; }
+.project-art__icon svg { display: block; width: 100%; height: auto; }
+.project-entry:hover .project-art__scene svg { transform: none; }

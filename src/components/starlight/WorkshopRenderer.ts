@@ -1,3 +1,5 @@
+import { announceWorkshopSound } from './workshopSound';
+
 export type MoveDirection = 'up' | 'down' | 'left' | 'right';
 
 type Box = { x: number; y: number; w: number; h: number };
@@ -77,7 +79,8 @@ export class WorkshopRenderer {
 
   private readonly onKeyDown = (event: KeyboardEvent) => {
     const key = event.key.toLowerCase();
-    if (document.activeElement !== this.canvas) return;
+    const bodyShortcut = document.activeElement === document.body && ['w', 'a', 's', 'd', 'e', 'r'].includes(key);
+    if (document.activeElement !== this.canvas && !bodyShortcut) return;
     if (event.target instanceof HTMLElement && event.target.closest('a,button,input,textarea,select')) return;
     if (key === 'r') { event.preventDefault(); this.reset(); return; }
     if (key === 'e') { event.preventDefault(); this.interact(); return; }
@@ -210,6 +213,7 @@ export class WorkshopRenderer {
       this.spawn(this.x, this.y - 26, 3);
       return;
     }
+    announceWorkshopSound('select');
     this.currentProp = nearest.prop.id;
     this.destination = null;
     this.destinationProp = null;
@@ -222,6 +226,7 @@ export class WorkshopRenderer {
   private collectShard(index: number) {
     if (this.foundShards.has(index)) return;
     this.foundShards.add(index);
+    announceWorkshopSound(this.foundShards.size === shards.length ? 'complete' : 'collect');
     this.destination = null;
     this.destinationProp = null;
     this.destinationShard = null;
@@ -275,6 +280,7 @@ export class WorkshopRenderer {
     if (this.destinationProp && Math.hypot(this.destinationProp.approach.x - this.x, this.destinationProp.approach.y - this.y) < 19) {
       const prop = this.destinationProp;
       this.destination = null; this.destinationProp = null; this.currentProp = prop.id;
+      announceWorkshopSound('select');
       this.announce(`${prop.name}: ${prop.hint}`);
       this.spawn(prop.x, prop.y - 18, 9);
     }
@@ -332,8 +338,36 @@ export class WorkshopRenderer {
     else { ctx.fillRect(191, 39, 23, 7); ctx.fillRect(200, 34, 15, 5); }
     ctx.fillStyle = this.night ? '#53527e' : '#8ac080'; ctx.fillRect(177, 67, 125, 15); ctx.fillRect(177, 61, 34, 6); ctx.fillRect(265, 61, 37, 6);
     ctx.fillStyle = colors.woodLight; ctx.fillRect(237, 27, 6, 55); ctx.fillRect(177, 52, 125, 6);
+    // Brass sash fittings and a folded curtain frame the view.
+    ctx.fillStyle = '#80553f'; ctx.fillRect(163, 12, 153, 4); ctx.fillRect(164, 89, 151, 5);
+    ctx.fillStyle = '#e6b77c'; ctx.fillRect(168, 13, 142, 2); ctx.fillRect(170, 89, 138, 2);
+    ctx.fillStyle = '#f6cf83'; ctx.fillRect(234, 55, 3, 5); ctx.fillRect(245, 55, 3, 5);
+    ctx.fillStyle = '#b485a9'; ctx.fillRect(170, 21, 7, 62); ctx.fillRect(302, 21, 7, 62);
+    ctx.fillStyle = '#e2b1c8'; ctx.fillRect(171, 23, 2, 52); ctx.fillRect(303, 23, 2, 52);
+    ctx.fillStyle = '#f3cb79'; ctx.fillRect(169, 64, 9, 3); ctx.fillRect(301, 64, 9, 3);
     if (tint) { ctx.fillStyle = 'rgba(255,226,125,.32)'; ctx.fillRect(177, 27, 125, 55); }
     if (this.night || this.currentProp === 'window') for (let index = 0; index < 12; index++) this.pixel(ctx, 186 + (index * 43) % 109, 32 + (index * 19) % 40, colors.yellow, 2);
+  }
+
+  private drawWallDetails(ctx: CanvasRenderingContext2D) {
+    // Small framed landscape studies and wall pegs, all aligned to the pixel grid.
+    for (const [x, y, variant] of [[30, 24, 0], [77, 32, 1], [343, 21, 2], [396, 33, 0], [636, 20, 1], [684, 29, 2]]) {
+      ctx.fillStyle = '#654531'; ctx.fillRect(x, y, 35, 32);
+      ctx.fillStyle = '#c28b5e'; ctx.fillRect(x + 2, y + 2, 31, 27);
+      ctx.fillStyle = '#f1d29c'; ctx.fillRect(x + 4, y + 4, 27, 2);
+      ctx.fillStyle = this.night ? '#615b87' : '#91c9dc'; ctx.fillRect(x + 5, y + 6, 25, 20);
+      ctx.fillStyle = '#ffe19a'; ctx.fillRect(x + 19, y + 8, 5, 5);
+      ctx.fillStyle = '#729d8b'; ctx.fillRect(x + 5, y + 19, 25, 7);
+      ctx.fillRect(x + 7, y + 16, 9, 4); ctx.fillRect(x + 9, y + 14, 5, 3);
+      ctx.fillStyle = variant === 1 ? '#d690a3' : '#85b778';
+      ctx.fillRect(x + 5, y + 22, 25, 4);
+      ctx.fillStyle = '#fff0c5'; ctx.fillRect(x + 3, y + 3, 2, 2);
+      ctx.fillStyle = '#80553f'; ctx.fillRect(x + 30, y + 27, 3, 3);
+    }
+    for (let x = 450; x < 616; x += 22) {
+      ctx.fillStyle = '#77513f'; ctx.fillRect(x, 19, 5, 5);
+      ctx.fillStyle = '#e4b674'; ctx.fillRect(x + 1, 19, 3, 2);
+    }
   }
 
   private drawShelf(ctx: CanvasRenderingContext2D) {
@@ -351,6 +385,8 @@ export class WorkshopRenderer {
         ctx.fillStyle = books[(index + row * 2) % books.length]; ctx.fillRect(x, y + 35 - h, 9, h);
         ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(x + 2, y + 35 - h, 2, h - 3);
         ctx.fillStyle = colors.cream; ctx.fillRect(x + 2, y + 22, 5, 2);
+        ctx.fillStyle = 'rgba(75,44,41,.35)'; ctx.fillRect(x + 7, y + 36 - h, 2, h - 2);
+        ctx.fillStyle = '#f1cd91'; ctx.fillRect(x + 1, y + 31, 7, 1);
       }
       ctx.fillStyle = colors.woodLight; ctx.fillRect(28, y + 37, 118, 7);
       ctx.fillStyle = colors.woodDark; ctx.fillRect(28, y + 43, 118, 3);
@@ -371,6 +407,11 @@ export class WorkshopRenderer {
     ctx.fillStyle = colors.blue; ctx.fillRect(272, 132, 8, 8); ctx.fillStyle = colors.green; ctx.fillRect(284, 132, 8, 8);
     ctx.fillStyle = colors.yellow; ctx.fillRect(310, 127, 13, 19); ctx.fillStyle = colors.woodDark; ctx.fillRect(311, 126, 11, 3);
     ctx.fillStyle = colors.pink; ctx.fillRect(314, 119, 2, 10); ctx.fillStyle = colors.blue; ctx.fillRect(319, 121, 2, 8);
+    // Paper edges, binding stitches and pencil tips.
+    ctx.fillStyle = '#ac825f'; ctx.fillRect(237, 149, 63, 2); ctx.fillRect(264, 127, 1, 21);
+    ctx.fillStyle = '#846b85'; ctx.fillRect(240, 129, 13, 1); ctx.fillRect(274, 143, 17, 1);
+    ctx.fillStyle = '#fbe4a9'; ctx.fillRect(314, 117, 2, 3); ctx.fillRect(319, 119, 2, 3);
+    ctx.fillStyle = '#aa7955'; ctx.fillRect(216, 157, 3, 44); ctx.fillRect(357, 157, 3, 44);
     if (glow) { ctx.fillStyle = 'rgba(255,235,131,.22)'; ctx.fillRect(232, 121, 94, 30); }
   }
 
@@ -394,11 +435,28 @@ export class WorkshopRenderer {
     for (let line = 0; line < 5; line++) { const length = 16 + (line * 11) % 35; ctx.fillRect(510, 64 + line * 7, length, 2); }
     ctx.fillStyle = colors.pink; ctx.fillRect(564, 96, 6, 6); ctx.fillStyle = colors.woodLight; ctx.fillRect(582, 63, 3, 3);
     ctx.fillStyle = colors.yellow; ctx.fillRect(583, 54, 5, 5);
+    // Small chart grid and status indicators on the monitor.
+    ctx.fillStyle = 'rgba(57,75,90,.25)';
+    for (let i = 0; i < 4; i++) ctx.fillRect(508, 66 + i * 9, 64, 1);
+    ctx.fillStyle = '#5e978d';
+    for (let i = 0; i < 7; i++) {
+      const bar = 4 + (i * 7) % 16;
+      ctx.fillRect(539 + i * 5, 100 - bar, 3, bar);
+    }
+    ctx.fillStyle = '#f5d182'; ctx.fillRect(491, 45, 98, 2); ctx.fillRect(585, 74, 3, 20);
     // Keyboard and mouse, with restrained highlight pixels.
     ctx.fillStyle = colors.woodDark; ctx.fillRect(489, 191, 122, 19); ctx.fillStyle = '#f0d9b8'; ctx.fillRect(493, 194, 114, 11);
     for (let index = 0; index < 11; index++) { ctx.fillStyle = index % 3 ? '#96725f' : colors.pink; ctx.fillRect(497 + index * 9, 196, 5, 3); ctx.fillRect(500 + index * 9, 201, 5, 2); }
     ctx.fillStyle = colors.cream; ctx.fillRect(634, 190, 18, 20); ctx.fillStyle = colors.pink; ctx.fillRect(640, 194, 6, 9);
     ctx.fillStyle = colors.woodDark; ctx.fillRect(548, 213, 40, 4); ctx.fillStyle = colors.woodLight; ctx.fillRect(551, 212, 34, 2);
+    // Inlaid wood grain, drawer handles, and a desk lamp.
+    ctx.fillStyle = '#bd8557'; ctx.fillRect(390, 125, 96, 2); ctx.fillRect(611, 129, 89, 2);
+    ctx.fillStyle = '#e8b877'; ctx.fillRect(429, 157, 61, 2); ctx.fillRect(531, 157, 73, 2);
+    ctx.fillStyle = '#83543d'; ctx.fillRect(454, 172, 15, 3); ctx.fillRect(556, 172, 15, 3);
+    ctx.fillStyle = '#654531'; ctx.fillRect(660, 115, 24, 5); ctx.fillRect(670, 80, 5, 36);
+    ctx.fillStyle = '#c38c55'; ctx.fillRect(671, 83, 2, 30);
+    ctx.fillStyle = '#80533e'; ctx.fillRect(654, 74, 35, 9); ctx.fillRect(661, 67, 22, 8);
+    ctx.fillStyle = '#f6cf80'; ctx.fillRect(658, 75, 27, 5); ctx.fillRect(664, 70, 15, 4);
     if (glow) { ctx.fillStyle = 'rgba(255,229,112,.18)'; ctx.fillRect(498, 54, 85, 58); }
   }
 
@@ -451,7 +509,7 @@ export class WorkshopRenderer {
     const step = walking ? Math.round(Math.sin(this.walk) * 2) : 0;
     const rows = spriteFrames[this.move];
     ctx.fillStyle = 'rgba(59,43,56,.24)'; ctx.fillRect(Math.round(this.x - 17), Math.round(this.y + 16), 34, 7);
-    ctx.save(); ctx.translate(Math.round(this.x - 15), Math.round(this.y - 41 + bounce));
+    ctx.save(); ctx.translate(Math.round(this.x - 20), Math.round(this.y - 48 + bounce));
     rows.forEach((row, py) => Array.from(row).forEach((pixel, px) => {
       const palette: Record<string, string> = { B: '#654531', P: '#db7396', F: '#ffe5ca', K: '#382c29', G: '#79ad71', Y: '#ffd66b', D: '#604961' };
       const color = palette[pixel]; if (!color) return;
@@ -460,7 +518,13 @@ export class WorkshopRenderer {
       if (py === 11 && px > 4) offset = -step;
       if (py === 12 && px < 5) offset = -step;
       if (py === 12 && px > 4) offset = step;
-      ctx.fillStyle = color; ctx.fillRect(px * 3, py * 3 + offset, 3, 3);
+      ctx.fillStyle = color; ctx.fillRect(px * 4, py * 4 + offset, 4, 4);
+      if (pixel === 'P' && (py === 1 || py === 2) && px < 6) {
+        ctx.fillStyle = '#f4a9c1'; ctx.fillRect(px * 4, py * 4 + offset, 4, 1);
+      }
+      if (pixel === 'G' && px < 5 && py > 6) {
+        ctx.fillStyle = '#a9d48b'; ctx.fillRect(px * 4, py * 4 + offset, 3, 1);
+      }
     }));
     ctx.restore();
   }
@@ -482,6 +546,7 @@ export class WorkshopRenderer {
     ctx.translate(-this.cameraX, -this.cameraY);
     this.drawFloor(ctx);
     this.drawWindow(ctx);
+    this.drawWallDetails(ctx);
     for (let index = 0; index < 34; index++) {
       const x = 12 + (index * 67 + Math.sin(this.time * .35 + index) * 7) % (WIDTH - 24);
       const y = 92 + (index * 43) % (HEIGHT - 106) + (this.reduce ? 0 : Math.sin(this.time * .8 + index) * 3);
