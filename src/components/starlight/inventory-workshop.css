@@ -239,3 +239,35 @@
 @media (max-width: 550px) {
   .inline-room .room-bezel__bottom { display: none; }
 }
+
+/* Pixel landscape inset and brass details for the workshop title bar. */
+.workshop-horizon {
+  flex: none; width: clamp(100px, 13vw, 180px); height: auto;
+  margin-left: clamp(8px, 2vw, 30px);
+  border: 2px solid #896349;
+  box-shadow: 0 2px #c09b70, inset 0 0 0 1px #fff0cb;
+  image-rendering: pixelated;
+}
+.horizon-stars { animation: horizon-twinkle 5s steps(2, end) infinite; }
+@keyframes horizon-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .65; } }
+.starlight-topbar {
+  background-image: repeating-linear-gradient(90deg, transparent 0 23px, #a8794c0c 23px 24px),
+    linear-gradient(180deg, #fff5dc, #efdbb8);
+}
+.inventory-shelf {
+  background-image: linear-gradient(135deg, #fff5df, #f4e2c1);
+}
+.inventory-shelf__header {
+  border-bottom: 1px solid #d6b991;
+}
+.inventory-shelf__header > div:first-child > span::before {
+  content: '✦'; color: #a87646; margin-right: 5px;
+}
+.inline-room__heading h2::before {
+  content: '✦'; color: #e8c78c; font-size: .65em; margin-right: 7px;
+}
+.quest-carousel, .build-rail {
+  border-top-color: #a7774c;
+}
+@media (max-width: 1100px) { .workshop-horizon { display: none; } }
+@media (prefers-reduced-motion: reduce) { .horizon-stars { animation: none; } }

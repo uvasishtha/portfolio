@@ -336,6 +336,17 @@ export class WorkshopRenderer {
     ctx.fillStyle = this.night ? '#fff0b0' : '#fff7d9';
     if (this.night) { ctx.fillRect(270, 35, 12, 12); ctx.fillRect(274, 31, 4, 20); }
     else { ctx.fillRect(191, 39, 23, 7); ctx.fillRect(200, 34, 15, 5); }
+    // Small clouds and distant rooftops seen through the workshop window.
+    ctx.fillStyle = this.night ? '#9587b4' : '#e7e1d5';
+    ctx.fillRect(181, 49, 18, 3); ctx.fillRect(186, 46, 10, 3);
+    ctx.fillRect(256, 42, 21, 3); ctx.fillRect(262, 39, 10, 3);
+    ctx.fillStyle = this.night ? '#72678f' : '#9db7bc';
+    ctx.fillRect(180, 62, 27, 15); ctx.fillRect(208, 59, 22, 18);
+    ctx.fillRect(250, 61, 21, 16); ctx.fillRect(273, 57, 25, 20);
+    ctx.fillStyle = this.night ? '#edc887' : '#d8c1a6';
+    for (const [x, y] of [[185, 65], [196, 65], [213, 62], [222, 62], [255, 64], [278, 60], [289, 60]]) {
+      ctx.fillRect(x, y, 3, 3);
+    }
     ctx.fillStyle = this.night ? '#53527e' : '#8ac080'; ctx.fillRect(177, 67, 125, 15); ctx.fillRect(177, 61, 34, 6); ctx.fillRect(265, 61, 37, 6);
     ctx.fillStyle = colors.woodLight; ctx.fillRect(237, 27, 6, 55); ctx.fillRect(177, 52, 125, 6);
     // Brass sash fittings and a folded curtain frame the view.

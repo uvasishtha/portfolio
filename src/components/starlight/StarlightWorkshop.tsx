@@ -10,6 +10,7 @@ import { InventoryShelf, type Project } from './InventoryShelf';
 import { WorkshopRail } from './WorkshopRail';
 import { GameIntro } from './GameIntro';
 import { WorkshopWorld } from './WorkshopWorld';
+import { WorkshopHorizon } from './WorkshopHorizon';
 import { playWorkshopSound, setWorkshopSoundEnabled, type WorkshopSound } from './workshopSound';
 import './starlight.css';
 import './inventory-workshop.css';
@@ -54,6 +55,7 @@ export function StarlightWorkshop() {
         <header className="starlight-topbar">
           <Link className="starlight-brand-mark" href="/" aria-label="Urvi Vasishtha home"><BrandMark /></Link>
           <div className="starlight-brand-copy"><span>STARLIGHT WORKSHOP · PLAYER ONE</span><h1>Hi, it&apos;s <em>Urvi.</em></h1></div>
+          <WorkshopHorizon />
           <div className="starlight-links" aria-label="Professional links">
             <a href={siteLinks.github} target="_blank" rel="noreferrer">GitHub <b aria-hidden="true">↗</b></a>
             <a href={siteLinks.linkedIn} target="_blank" rel="noreferrer">LinkedIn <b aria-hidden="true">↗</b></a>
